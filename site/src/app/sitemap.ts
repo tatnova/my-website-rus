@@ -12,6 +12,8 @@ const pages = [
   '/',
   '/cases',
   '/blog',
+  '/blog/kak-privlech-klientov-v-salon-krasoty-2027',
+  '/blog/klienty-pishut-no-ne-zapisyvayutsya',
   '/blog/rassylka-klientam-salona-krasoty',
   '/blog/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata',
   '/blog/napominanie-o-zapisi-klientu-shablony',
@@ -36,6 +38,8 @@ const pages = [
 // Меняя такую страницу, обновите дату здесь. У кейсов и статей дата берётся из поля «Дата обновления»
 // (updated), а если его нет — из даты публикации.
 const lastModified: Record<string, string> = {
+  '/blog/kak-privlech-klientov-v-salon-krasoty-2027': '2026-12-03',
+  '/blog/klienty-pishut-no-ne-zapisyvayutsya': '2026-12-03',
   '/blog/rassylka-klientam-salona-krasoty': '2026-12-03',
   '/blog/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata': '2026-12-03',
   '/blog/napominanie-o-zapisi-klientu-shablony': '2026-12-03',

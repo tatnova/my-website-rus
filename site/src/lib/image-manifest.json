@@ -78,6 +78,28 @@
       1200
     ]
   },
+  "/kak-privlech-klientov-v-salon-krasoty-2027.jpg": {
+    "base": "/img/kak-privlech-klientov-v-salon-krasoty-2027",
+    "width": 1568,
+    "height": 784,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
+  "/klienty-pishut-no-ne-zapisyvayutsya.jpg": {
+    "base": "/img/klienty-pishut-no-ne-zapisyvayutsya",
+    "width": 1568,
+    "height": 784,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
   "/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata.jpg": {
     "base": "/img/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata",
     "width": 1568,

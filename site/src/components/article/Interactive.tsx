@@ -175,3 +175,89 @@ export function NoShowCalculator() {
     </div>
   );
 }
+
+function ResultGrid({ items }: { items: [string, string][] }) {
+  return (
+    <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+      {items.map(([big, small]) => (
+        <div key={small} className="rounded-2xl bg-white/10 p-4">
+          <div className="text-xl font-black text-[#f2c29b] md:text-2xl">{big}</div>
+          <div className="mt-1 text-xs leading-snug text-white/75 md:text-sm">{small}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+// Сколько стоит одна новая клиентка: цена обращения / доля записей / доля пришедших.
+export function ClientCostCalculator() {
+  const [lead, setLead] = useState(50);
+  const [book, setBook] = useState(25);
+  const [show, setShow] = useState(90);
+  const [check, setCheck] = useState(150);
+  const [ret, setRet] = useState(45);
+  const [visits, setVisits] = useState(6);
+  const client = lead / ((book / 100) * (show / 100));
+  const yearRevenue = check + (ret / 100) * (visits - 1) * check;
+  const roas = yearRevenue / client;
+
+  return (
+    <div className="mt-8 rounded-[28px] bg-[#1f1712] p-6 text-white md:p-8">
+      <div className="text-xs font-bold uppercase tracking-widest text-[#f2c29b]">Калькулятор: сколько стоит одна новая клиентка</div>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <Range label="Цена обращения" value={lead} min={5} max={150} step={1} suffix=" $" onChange={setLead} />
+        <Range label="Обращений становятся записью" value={book} min={5} max={80} step={1} suffix="%" onChange={setBook} />
+        <Range label="Записавшихся приходят" value={show} min={50} max={100} step={1} suffix="%" onChange={setShow} />
+        <Range label="Средний чек" value={check} min={30} max={800} step={10} suffix=" $" onChange={setCheck} />
+        <Range label="Новых клиенток возвращаются" value={ret} min={10} max={90} step={1} suffix="%" onChange={setRet} />
+        <Range label="Визитов в год у постоянной" value={visits} min={1} max={24} step={1} suffix="" onChange={setVisits} />
+      </div>
+      <ResultGrid
+        items={[
+          [fmt(client), 'стоит одна пришедшая клиентка'],
+          [fmt(check), 'выручка с первого визита'],
+          [fmt(yearRevenue), 'выручка за год с учётом возвратов'],
+          ['$' + roas.toFixed(1), 'выручки на каждый $1 рекламы за год'],
+        ]}
+      />
+      <p className="mt-5 text-xs text-white/60">
+        По умолчанию: $50 за обращение (медиана бьюти по WordStream 2026), 45% возвратов (средний салон по Boulevard). Остальные
+        значения подставьте свои.
+      </p>
+    </div>
+  );
+}
+
+// Сколько денег теряется в переписке: обращения × (целевая доля − текущая) × чек.
+export function ChatLossCalculator() {
+  const [leads, setLeads] = useState(100);
+  const [now, setNow] = useState(20);
+  const [target, setTarget] = useState(30);
+  const [check, setCheck] = useState(150);
+  const extra = Math.max(0, (leads * (target - now)) / 100);
+  const month = extra * check;
+
+  return (
+    <div className="mt-8 rounded-[28px] bg-[#1f1712] p-6 text-white md:p-8">
+      <div className="text-xs font-bold uppercase tracking-widest text-[#f2c29b]">Калькулятор: сколько денег теряется в переписке</div>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        <Range label="Обращений в месяц" value={leads} min={10} max={1000} step={10} suffix="" onChange={setLeads} />
+        <Range label="Сейчас записываются" value={now} min={1} max={80} step={1} suffix="%" onChange={setNow} />
+        <Range label="Могли бы записываться" value={target} min={1} max={90} step={1} suffix="%" onChange={setTarget} />
+        <Range label="Средний чек" value={check} min={30} max={800} step={10} suffix=" $" onChange={setCheck} />
+      </div>
+      <ResultGrid
+        items={[
+          ['+' + Math.round(extra), 'записей в месяц'],
+          [fmt(month), 'выручки в месяц'],
+          [fmt(month * 12), 'выручки за год'],
+          ['$0', 'дополнительной рекламы'],
+        ]}
+      />
+      <p className="mt-5 text-xs text-white/60">
+        Расчёт: обращения × разница в доле записей × средний чек. Доли 20% и 30% по умолчанию это пример: свою посчитайте по аудиту
+        переписки выше.
+      </p>
+    </div>
+  );
+}
