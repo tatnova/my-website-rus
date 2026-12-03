@@ -5,6 +5,7 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks from '@/components/RelatedLinks';
 import { SITE_URL } from '@/lib/site';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 const SLUG = 'chto-podarit-klientam-salona-krasoty-na-novyj-god';
 const HERO = '/chto-podarit-klientam-salona-krasoty-na-novyj-god.jpg';
@@ -470,6 +471,7 @@ export default function ArticlePage() {
           </section>
 
 
+          <ArticleMonetization slug="chto-podarit-klientam-salona-krasoty-na-novyj-god" />
           <RelatedLinks articleHref="/blog/chto-podarit-klientam-salona-krasoty-na-novyj-god" />
         </div>
 

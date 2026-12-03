@@ -6,6 +6,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 export const metadata: Metadata = {
   title: 'Почему реклама салона красоты не даёт результата: 7 причин и что исправить',
@@ -282,6 +283,7 @@ export default function BlogArticle() {
         {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
         <section className="mx-auto max-w-5xl px-6 pb-20">
           <AuthorBox message="Здравствуйте! Прочитала статью «Почему реклама не даёт результата». Моя ниша и город: " />
+          <ArticleMonetization slug="pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit" />
           <RelatedLinks cases={similarCases()} articleHref="/blog/pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit" />
         </section>
       </main>

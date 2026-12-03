@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     'Какие данные собирают сайты Татьяны Ричманн (adsnew.org), зачем они нужны, кому передаются и как удалить свои данные.',
 };
 
-const UPDATED = '13 октября 2026';
+const UPDATED = '3 декабря 2026';
 
 const sections: { id?: string; title: string; body: ReactNode }[] = [
   {
@@ -86,6 +86,20 @@ const sections: { id?: string; title: string; body: ReactNode }[] = [
             <strong>TikTok Pixel</strong> (TikTok) — оценка рекламы и показ рекламы посетителям сайта.
           </li>
           <li>
+            <strong>Google AdSense</strong> (Google) — показ рекламных объявлений в кейсах и статьях. Загружается
+            только с вашего согласия на рекламные cookie; Google может использовать cookie, чтобы подбирать
+            объявления.{' '}
+            <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noreferrer">
+              Как Google использует данные
+            </a>
+            .
+          </li>
+          <li>
+            <strong>Партнёрские ссылки</strong> — в некоторых кейсах и статьях есть ссылки на сервисы (CRM, онлайн-запись,
+            автоматизация). Если вы оформите подписку по такой ссылке, я могу получить вознаграждение; цена для вас не
+            меняется. Сервис узнаёт, что вы пришли с моего сайта, и обрабатывает данные по своим правилам.
+          </li>
+          <li>
             <strong>Vercel</strong> — хостинг сайта, технические журналы запросов.
           </li>
           <li>
@@ -119,7 +133,7 @@ const sections: { id?: string; title: string; body: ReactNode }[] = [
             <strong>статистика</strong> — Google Analytics и Google Tag Manager;
           </li>
           <li>
-            <strong>реклама</strong> — Meta Pixel и TikTok Pixel.
+            <strong>реклама</strong> — Meta Pixel, TikTok Pixel и объявления Google AdSense.
           </li>
         </ul>
         <p>

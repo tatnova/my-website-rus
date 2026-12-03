@@ -53,7 +53,7 @@ const lastModified: Record<string, string> = {
   '/blog/kak-zapolnit-zapis': '2026-11-13',
   '/blog/pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit': '2026-11-13',
   '/blog/oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov': '2026-11-13',
-  '/privacy-policy': '2026-10-27',
+  '/privacy-policy': '2026-12-03',
   '/privacy-policy/ai-agent': '2026-10-27',
   '/links': '2026-10-13',
   '/about': '2026-10-16',

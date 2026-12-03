@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import MidCta, { splitInMiddle } from '@/components/MidCta';
 import { getArticle, getArticles } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 // Статьи из content/articles/. Статьи, у которых есть своя папка в app/(main)/blog/, сюда не попадают.
 export const dynamicParams = false;
@@ -58,6 +59,7 @@ export default async function MarkdownArticlePage({ params }: Props) {
         {bottom && <div className="case-body text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: bottom }} />}
 
         <AuthorBox message={`Здравствуйте! Прочитала статью «${a.title}». Моя ниша и город: `} />
+        <ArticleMonetization slug={a.slug} />
         <RelatedLinks cases={similarCases()} articleHref={`/blog/${a.slug}`} />
       </article>
     </main>
