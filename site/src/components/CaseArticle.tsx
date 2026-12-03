@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import AuthorBox from '@/components/AuthorBox';
+import CaseMonetization from '@/components/CaseMonetization';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import MidCta, { splitInMiddle } from '@/components/MidCta';
 import { CASE_METRICS, getCase, getNiche, getSettings, nicheName, type Case, type CaseMeta, type Lang, type Niche } from '@/lib/content';
@@ -161,6 +162,7 @@ export default function CaseArticle({ c, lang }: { c: Case; lang: Lang }) {
         {lang === 'ru' && (
           <>
             <AuthorBox message={t.waText(c.card_title || c.title)} />
+            <CaseMonetization niches={c.niches} />
             {!/Похожие кейсы/.test(c.html) && <RelatedLinks cases={similarCases(c)} />}
           </>
         )}

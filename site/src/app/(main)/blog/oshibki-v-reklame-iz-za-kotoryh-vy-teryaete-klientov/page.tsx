@@ -8,6 +8,7 @@ import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site';
 import Script from 'next/script';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 // 7, 9. SEO & MASTER TEMPLATE CONSISTENCY
 
@@ -271,6 +272,7 @@ export default function BlogArticle() {
         {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
         <section className="mx-auto max-w-5xl px-6 pb-20">
           <AuthorBox message="Здравствуйте! Прочитала статью «Ошибки в рекламе, из-за которых вы теряете клиентов». Моя ниша и город: " />
+          <ArticleMonetization slug="oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov" />
           <RelatedLinks cases={similarCases()} articleHref="/blog/oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov" />
         </section>
       </main>

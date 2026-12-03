@@ -5,6 +5,7 @@ import ResponsiveImage from '@/components/ResponsiveImage';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks from '@/components/RelatedLinks';
 import { SITE_URL } from '@/lib/site';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 const SLUG = 'kuda-propali-klienty-salon-krasoty';
 const HERO = '/kuda-propali-klienty-salon-krasoty.jpg';
@@ -581,6 +582,7 @@ export default function ArticlePage() {
             </Link>
           </section>
 
+          <ArticleMonetization slug="kuda-propali-klienty-salon-krasoty" />
           <RelatedLinks articleHref="/blog/kuda-propali-klienty-salon-krasoty" />
         </div>
 

@@ -3,6 +3,7 @@ import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import MidCta from '@/components/MidCta';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 export const metadata = {
   title: 'Как заполнить запись в новом салоне красоты в США за 6 недель без демпинга',
@@ -261,6 +262,7 @@ export default function ArticlePage() {
         {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
         <section className="mx-auto max-w-5xl px-6 pb-20">
           <AuthorBox message="Здравствуйте! Прочитала статью «Как заполнить запись в новом салоне красоты в США». Моя ниша и город: " />
+          <ArticleMonetization slug="kak-zapolnit-zapis" />
           <RelatedLinks cases={similarCases()} articleHref="/blog/kak-zapolnit-zapis" />
         </section>
       </main>
