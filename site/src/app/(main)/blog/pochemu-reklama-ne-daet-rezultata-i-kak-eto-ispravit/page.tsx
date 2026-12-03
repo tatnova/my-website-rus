@@ -1,294 +1,239 @@
-import Link from 'next/link';
-import AuthorBox from '@/components/AuthorBox';
-import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
-import MidCta from '@/components/MidCta';
-import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import RelatedLinks from '@/components/RelatedLinks';
+import { Column, EndCta, Faq, Figure, H2, Header, NumberLine, P, Quote, Steps, Table } from '@/components/editorial/Editorial';
 import { SITE_URL } from '@/lib/site';
-import ResponsiveImage from '@/components/ResponsiveImage';
+
+const SLUG = 'pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit';
+const HERO = '/uploads/cases/keis-salon-krasoty-illinois-794-obrashcheniya-160-klientov/cover-new.jpg';
+const TITLE = 'Почему реклама салона красоты не даёт результата: 7 причин и что исправить';
+const DESCRIPTION =
+  'Почему реклама в Instagram, Meta Ads и TikTok не приносит стабильных клиентов салону красоты. 7 причин на примере салона в Чикаго: 794 обращения и 160 новых клиентов после того, как починили путь от заявки до записи.';
+const PUBLISHED = '2026-05-14';
+const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
-  title: 'Почему реклама салона красоты не даёт результата: 7 причин и что исправить',
-  description: 'Почему реклама в Instagram, Meta Ads и TikTok не приносит стабильных клиентов салону красоты. Разбираем 7 причин и систему привлечения клиентов.',
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
   keywords: ['реклама салона красоты', 'маркетинг для бьюти бизнеса', 'система привлечения клиентов'],
-  alternates: { canonical: `${SITE_URL}/blog/pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit` },
+  alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
+  openGraph: {
+    type: 'article',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [HERO],
+    publishedTime: PUBLISHED,
+    modifiedTime: MODIFIED,
+    authors: ['Татьяна Ричманн'],
+  },
 };
 
-export default function BlogArticle() {
+const reasons: [string, string][] = [
+  [
+    'Нет системы обработки заявок.',
+    'Клиентке отвечают через час, заявки теряются между Instagram, WhatsApp и Telegram, администратор каждый раз пишет по-разному. Хороший лид так и не становится записью.',
+  ],
+  [
+    'Сложная запись.',
+    'Клиентка хочет записаться сразу, без «напишите завтра» и долгой переписки. Если от рекламы до записи слишком много шагов, она уходит к соседнему салону. С телефона это особенно заметно.',
+  ],
+  [
+    'Нет понятного оффера.',
+    '«Качественные услуги массажа» не продают. Работает конкретика: антистресс-массаж, лимфодренаж, массаж спины после работы за компьютером. Человек сразу видит свою проблему и результат.',
+  ],
+  [
+    'Считают цену заявки, а не цену клиента.',
+    'Дешёвая заявка не равна прибыли. Важно, сколько людей дошли до записи, сколько вернулись и сколько принесли за всё время. Иногда дорогая заявка оказывается выгоднее.',
+  ],
+  [
+    'Нет повторных визитов.',
+    'Клиентка пришла один раз, и о ней забыли: нет напоминания, нет записи на следующий визит. Повторная продажа почти всегда дешевле новой клиентки.',
+  ],
+  [
+    'Нет аналитики.',
+    'Салон не знает, сколько стоит клиент и какие объявления приводят записи, а не только сообщения. Без этого реклама превращается в угадайку.',
+  ],
+  [
+    'Реклама живёт отдельно от бизнеса.',
+    'Реклама отдельно, администратор отдельно, CRM отдельно. А клиентка проходит это как один путь. Если слабое одно звено, падает вся конверсия.',
+  ],
+];
+
+const faq = [
+  {
+    q: 'Почему реклама салона красоты не окупается?',
+    a: 'Чаще всего дело не в самой рекламе, а в пути после неё: слабый оффер, неудобная запись, долгие ответы, нет CRM и аналитики. В салоне в Чикаго до меня рекламу вели два специалиста, обращения были, но до записи не доходили. После того как поменяли офферы и путь от клика до записи, салон за первый месяц вышел в плюс.',
+  },
+  {
+    q: 'Что важнее: реклама или CRM?',
+    a: 'Одно без другого работает плохо. Реклама приводит людей, CRM и быстрые ответы помогают их не терять и превращать в постоянных клиенток.',
+  },
+  {
+    q: 'Какой нужен бюджет на рекламу салона?',
+    a: 'Зависит от города, ниши и цены услуги. Примеры из кейсов: салон красоты в Чикаго работал с бюджетом $100 в день; мастер маникюра в Хайфе за месяц потратила $310 и получила 36 клиенток.',
+  },
+  {
+    q: 'Сколько заявок должно доходить до записи?',
+    a: 'Ориентир из кейсов: в салоне в Чикаго клиентами стали около 160 из 794 обращений, это около 20%. В массаже в Канаде после скриптов ответов конверсия была 20–25%.',
+  },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: TITLE,
+  description: DESCRIPTION,
+  image: [`${SITE_URL}${HERO}`],
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED,
+  inLanguage: 'ru',
+  mainEntityOfPage: `${SITE_URL}/blog/${SLUG}`,
+  author: { '@type': 'Person', name: 'Татьяна Ричманн', url: `${SITE_URL}/about` },
+  publisher: { '@type': 'Person', name: 'Татьяна Ричманн', url: SITE_URL },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const L = 'text-[#a35f2c] underline decoration-1 underline-offset-2 hover:text-gray-900';
+
+export default function ArticlePage() {
   return (
-    <div className="min-h-screen bg-[#fafafa] text-[#1f1a17] selection:bg-[#fff1e4] selection:text-[#e8a16b] font-sans antialiased pb-24 md:pb-0">
-      
+    <div className="min-h-screen bg-white font-sans">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      {/* 2. RESTRAINED HERO SECTION */}
-      <header className="pt-12 pb-12 md:pt-20 md:pb-20 px-6 bg-white border-b border-gray-50">
-        <div className="mx-auto max-w-3xl">
-          <div className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-wider text-[#e8a16b]">
-            <span className="w-6 h-[1px] bg-[#e8a16b]"></span>
-            Analysis Strategy
+      <main className="pb-20">
+        <Column>
+          <Header
+            kicker="Реклама"
+            date={MODIFIED}
+            dateLabel="обновлено 3 декабря 2026"
+            title={TITLE}
+            lead="Деньги в рекламу уходят каждый месяц, сообщения приходят, а запись всё равно пустая. Разбираю 7 причин на примере салона красоты в Чикаго, который до меня сменил двух специалистов по рекламе и уходил в минус."
+          />
+
+          <Figure
+            wide
+            priority
+            src={HERO}
+            alt="Мастер наносит уход на волосы клиентки в салоне красоты в США"
+            caption="Красивый салон и красивый Instagram ещё не значат запись. Фото иллюстративное"
+          />
+
+          <H2 id="istoriya">Красивый салон, а записей нет</H2>
+          <P>
+            Салон красоты в Чикаго работал с весны 2025 года. У него был рабочий сайт и красивый Instagram, готовый к трафику. До
+            меня рекламу вели два специалиста. Я стала третьей, когда из салона уже начали уходить мастера.
+          </P>
+          <P>
+            Обращения были, но не доходили до записи. Реклама запускалась без работы с аудиторией и без тестов услуг, а путь от
+            клика до записи был разорван. Владелица чувствовала то, что слышу почти от каждого нового клиента:
+          </P>
+          <Quote who="Так владельцы салонов чаще всего описывают свою рекламу">Сегодня заявки есть, завтра их нет.</Quote>
+          <P>
+            За полторы недели до запуска мы разобрали прошлые кампании, аудиторию и офферы, подготовили фото и видео и основу для
+            скриптов. В рекламе тестировали разные направления: волосы, косметологию, ногти, перманентный макияж.
+          </P>
+          <NumberLine value="794">
+            обращения за 2,5 месяца при бюджете $100 в день. Около 160 из них стали новыми клиентами, привлечение клиента обошлось
+            примерно в $45 при средней процедуре около $150. В плюс салон вышел уже за первый месяц.
+          </NumberLine>
+
+          <Figure
+            gif
+            src="/img/blog/pochemu-reklama/160-klientov.gif"
+            alt="160 новых клиентов из 794 обращений за 2,5 месяца"
+            caption="Салон красоты в Чикаго: клиентами стали около 20% обращений"
+          />
+
+          <Figure
+            src="/img/blog/31-dekabrya/kabinet-salon-chikago.png"
+            alt="Рекламный кабинет Meta салона красоты в Чикаго: 794 обращения"
+            caption="Рекламный кабинет салона в Чикаго. Названия кампаний скрыты, цифры настоящие"
+          />
+          <P>
+            Подробно, с макетами и цифрами:{' '}
+            <Link href="/cases/keis-salon-krasoty-illinois-794-obrashcheniya-160-klientov" className={L}>
+              кейс салона красоты в Чикаго
+            </Link>
+            .
+          </P>
+
+          <H2 id="prichiny">7 причин, почему реклама не даёт записей</H2>
+          <P>Почти во всех салонах, которые приходят ко мне после других специалистов, проблема не в одном объявлении, а в одной из этих причин.</P>
+          <Steps items={reasons} />
+
+          <H2 id="chto-delat">Что делать, если заявки есть, а записей нет</H2>
+          <P>
+            <strong>Отвечать быстро.</strong> Чем быстрее человек получает ответ, тем выше шанс записи. В массаже, косметологии и
+            спа это особенно заметно: клиентка пишет сразу в несколько мест и идёт туда, где ответили первыми.
+          </P>
+          <P>
+            <strong>Писать по сценарию.</strong> Ответ «Здравствуйте, цена 80$» теряет клиентку. Нужен короткий сценарий: уточнить
+            запрос, показать работу мастера и предложить конкретное время. В новой парикмахерской в США люди сначала спрашивали цену и
+            уходили. Мы вместе с владелицей разобрали переписки и переписали ответы.
+          </P>
+          <NumberLine value="78">
+            новых клиентов из 309 обращений за 3 месяца, около $15 450 выручки с первых визитов.{' '}
+            <Link href="/cases/keys-prodvizhenie-parikmaherskoj-v-ssha-meta-ads" className={L}>
+              Кейс парикмахерской в США
+            </Link>
+          </NumberLine>
+          <P>
+            <strong>Завести CRM.</strong> Она помогает не терять заявки, видеть путь клиентки и следить за повторными записями. Когда
+            заявок становится больше, без неё не обойтись.
+          </P>
+          <P>
+            <strong>Дать запись 24/7.</strong> Если клиентка выбирает салон вечером и не может сразу записаться, она уходит. В
+            спа-салоне в Калифорнии заявки сразу попадали в CRM и онлайн-запись, без администратора.
+          </P>
+          <NumberLine value="256">
+            клиентов при средней цене заявки $19 и $17 920 выручки только с первых визитов.{' '}
+            <Link href="/cases/spa-salon-california-256-clients" className={L}>
+              Кейс спа-салона в Калифорнии
+            </Link>
+          </NumberLine>
+          <P>
+            Если клиентки раньше ходили, а теперь перестали, причина часто не в рекламе. Разбор 528 комментариев клиенток:{' '}
+            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>
+              почему клиенты перестали ходить в салон красоты
+            </Link>
+            .
+          </P>
+
+          <H2 id="sistema">Что должно быть в системе</H2>
+          <Table
+            head={['Звено', 'Что оно делает']}
+            rows={[
+              ['Реклама', 'Meta Ads, Instagram, TikTok, показ людям рядом с салоном'],
+              ['Профиль или страница', 'Понятный оффер, работы мастеров, отзывы, быстрая кнопка записи'],
+              ['CRM и аналитика', 'Заявки не теряются, видно цену клиента и окупаемость'],
+              ['Автоматизация', 'Напоминания, повторная запись, быстрый первый ответ'],
+            ]}
+            caption="Если провисает одно звено, страдает вся цепочка"
+          />
+          <P>
+            Когда реклама становится частью такой системы, салон получает стабильный поток, больше повторных визитов и может расти
+            без хаоса.
+          </P>
+
+          <H2 id="faq">Частые вопросы</H2>
+          <Faq items={faq} />
+
+          <EndCta
+            title={TITLE}
+            about="Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров. Смотрю не на заявки, а на то, сколько людей дошло до кресла. Сообщения есть, а записей нет? Напишите нишу и город, и я посмотрю, на каком шаге вы теряете клиенток."
+          />
+
+          <div className="text-[16px] leading-6">
+            <RelatedLinks articleHref={`/blog/${SLUG}`} />
           </div>
-          
-          <h1 className="text-3xl font-bold leading-[1.15] md:text-5xl lg:text-6xl tracking-tight text-[#1f1a17] mb-10">
-            Почему реклама салона красоты не даёт результата: 7 причин и что исправить
-          </h1>
-
-          <div className="flex items-center justify-between border-t border-gray-100 pt-8">
-            <div className="flex items-center gap-4">
-              <div className="h-10 w-10 rounded-full bg-[#e8a16b]/10 flex items-center justify-center text-[#e8a16b] text-xs font-bold">TN</div>
-              <div className="text-[13px]">
-                <span className="block font-bold">Татьяна Ричманн</span>
-                <span className="text-gray-400 font-medium tracking-tight">Author • 8 min read</span>
-              </div>
-            </div>
-            <div className="hidden md:flex gap-10 text-[11px] font-bold text-gray-300 uppercase tracking-widest">
-              <div>Updated May 2026</div>
-            </div>
-          </div>
-        </div>
-      </header>
-
-      {/* 3. CINEMATIC CROP IMAGE */}
-      <div className="mx-auto max-w-5xl px-6 -mt-8 md:-mt-12 mb-20">
-  <div className="overflow-hidden rounded-xl bg-gray-50">
-    <ResponsiveImage
-      priority
-      sizes="(min-width: 1024px) 1024px, 100vw"
-      src="/luxury-salon-editorial.jpg"
-      alt="Почему реклама салона красоты не даёт результата и как это исправить"
-      className="w-full h-auto object-cover"
-    />
-  </div>
-</div>
-
-
-      {/* 4. CONTENT FRAMEWORK */}
-      <main className="mx-auto max-w-6xl px-6 pb-40">
-        <div className="grid grid-cols-1 gap-20 lg:grid-cols-[1fr_280px]">
-          
-          {/* ARTICLE CONTENT — 100% Text, No Summaries */}
-          <article className="max-w-[65ch] mx-auto lg:mx-0">
-            <div className="space-y-16 md:space-y-24">
-              
-              {/* INTRO */}
-              <section className="space-y-8">
-                <p className="text-xl md:text-2xl font-medium leading-[1.6] text-[#1f1a17]">
-                  Многие владельцы салонов красоты, массажных студий и бьюти-бизнесов в США, Канаде и Европе сталкиваются с одной и той же проблемой: деньги в рекламу вкладываются регулярно, но стабильного потока клиентов всё равно нет.
-                </p>
-                <div className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600 space-y-6">
-                  <p>Meta Ads, Instagram и TikTok могут приносить заявки, но при этом:</p>
-                  <ul className="space-y-3 list-none pl-0 font-medium">
-                    {['запись остаётся нестабильной', 'мастера простаивают', 'стоимость клиента слишком высокая', 'а часть обращений вообще теряется'].map((item) => (
-                      <li key={item} className="flex items-start gap-4">
-                        <span className="mt-3 h-1 w-1 flex-shrink-0 rounded-full bg-[#e8a16b]" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-[#1f1a17] font-bold">
-                    Проблема чаще всего не в самой рекламе. В большинстве случаев причина — в отсутствии системы: между рекламой, записью, CRM, обработкой заявок и повторными продажами.
-                  </p>
-                </div>
-              </section>
-
-              {/* WHY NO RESULTS */}
-              <section className="space-y-8">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Почему реклама салона красоты не работает</h2>
-                <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                  Реклама может давать клики и сообщения, но если клиенту неудобно записаться, ему долго отвечают или нет понятного пути до покупки — деньги начинают “сливаться”.
-                </p>
-                <div className="py-8 border-y border-gray-100 text-xl text-[#1f1a17] font-medium leading-relaxed">
-                  “Сегодня заявки есть — завтра их нет”. Такой подход делает поток клиентов непредсказуемым и мешает масштабироваться.
-                </div>
-                <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                  Многие бьюти-бизнесы запускают рекламу хаотично: тестируют разные объявления, меняют креативы, пробуют новые офферы, увеличивают бюджеты, но при этом не выстраивают саму систему продаж.
-                </p>
-              </section>
-
-              {/* 7 REASONS DETAIL */}
-              <section id="reasons" className="space-y-16 md:space-y-24">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Самые частые причины неудачи</h2>
-                
-                <div className="space-y-16 md:space-y-20">
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-bold">1. Нет системы обработки заявок</h3>
-                    <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                      Даже хорошие лиды могут не превращаться в записи, если клиенту отвечают слишком долго, нет CRM, заявки теряются между Instagram, WhatsApp и Telegram, а администратор отвечает по-разному каждому клиенту. Очень часто проблема находится не в рекламе, а в скорости и качестве коммуникации.
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-bold">2. Сложная или неудобная запись</h3>
-                    <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600 font-medium">
-                      Современный клиент хочет записаться быстро: без долгих переписок, без “напишите завтра”, без ожидания ответа администратора. Если путь от рекламы до записи занимает слишком много шагов, часть клиентов уходит к конкурентам. Особенно это критично для мобильного трафика.
-                    </p>
-                  </div>
-
-                  <div className="space-y-6">
-                    <h3 className="text-xl font-bold">3. Нет понятного оффера</h3>
-                    <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                      Фраза: <span className="font-bold text-black italic">“Качественные услуги массажа”</span> не продаёт. Реклама работает лучше, когда человек сразу понимает проблему, которую решают, результат и почему стоит записаться сейчас.
-                    </p>
-                    <div className="flex flex-wrap gap-3">
-                       {['Антистресс-массаж', 'Лимфодренаж', 'Массаж спины'].map(label => (
-                         <span key={label} className="px-4 py-2 bg-white border border-gray-100 rounded-lg text-xs font-bold text-gray-400 uppercase tracking-wider">{label}</span>
-                       ))}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-bold">4. Высокая стоимость клиента (CAC)</h3>
-                    <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                      Многие смотрят только на цену заявки. Но дешёвый лид не всегда означает прибыль. Важно понимать, сколько клиентов реально доходят до записи, сколько возвращаются повторно и сколько приносит клиент за всё время. Иногда более дорогая заявка оказывается намного выгоднее.
-                    </p>
-                  </div>
-
-                  <div className="space-y-4">
-                    <h3 className="text-xl font-bold">5. Нет повторных продаж и системы удержания</h3>
-                    <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                      Большинство салонов теряют деньги не потому, что не могут привлечь клиента, а потому что клиент не возвращается, нет напоминаний, нет повторной записи и автоматизации. Повторная продажа почти всегда дешевле нового привлечения.
-                    </p>
-                  </div>
-
-                  <div className="grid gap-12 pt-4">
-                    <div className="space-y-4">
-                      <h3 className="text-xl font-bold">6. Нет аналитики</h3>
-                      <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                        Бьюти-бизнесы часто не знают, сколько стоит клиент, какая реклама окупается и какие объявления реально приводят записи. Без аналитики реклама превращается в угадайку.
-                      </p>
-                    </div>
-                    <div className="space-y-4">
-                      <h3 className="text-xl font-bold">7. Реклама существует отдельно от бизнеса</h3>
-                      <p className="text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                        Одна из самых больших ошибок: реклама работает отдельно, CRM отдельно, администратор отдельно. Но клиент видит это как один путь. Если один этап слабый — конверсия падает.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </section>
-
-              {/* WHAT TO DO SECTION — Functional Whitespace Design */}
-              {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-              <MidCta
-                text="Узнали свою ситуацию? Напишите нишу и город, и я скажу, что исправить в рекламе первым."
-                message="Здравствуйте! Прочитала статью «Почему реклама не даёт результата». Моя ниша и город: "
-              />
-
-              <section id="solutions" className="pt-20 border-t border-gray-100 space-y-12">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Что делать, если заявки есть, но нет записей</h2>
-                <div className="space-y-12 text-lg leading-[1.85] md:leading-[1.78] text-gray-600">
-                   <div className="space-y-4">
-                      <h4 className="text-lg font-bold text-black">Быстрые ответы</h4>
-                      <p>Чем быстрее человек получает ответ, тем выше вероятность записи. Особенно в нишах массажа, косметологии, спа и уходовых процедур.</p>
-                      <p>
-                        Если клиентки приходили и перестали, причина часто не в рекламе. Разбор 528 отзывов клиенток:{' '}
-                        <Link href="/blog/kuda-propali-klienty-salon-krasoty" className="font-bold text-black underline">
-                          как вернуть клиентов в салон красоты
-                        </Link>
-                        .
-                      </p>
-                   </div>
-                   <div className="space-y-4">
-                      <h4 className="text-lg font-bold text-black">Скрипты для WhatsApp и Instagram</h4>
-                      <p>Администратор, отвечающий <span className="font-bold text-black">“Здравствуйте, цена 80$”</span>, теряет клиента. Нужен сценарий, который выявляет потребность, создаёт доверие и переводит в запись.</p>
-                   </div>
-                   <div className="space-y-4">
-                      <h4 className="text-lg font-bold text-black">CRM и автоматизация</h4>
-                      <p>CRM помогает не терять заявки, видеть путь клиента и контролировать повторные записи. Автоматизация критична, когда заявок становится больше.</p>
-                   </div>
-                   <div className="space-y-4">
-                      <h4 className="text-lg font-bold text-black">Онлайн-запись 24/7</h4>
-                      <p>Если клиент ищет услуги вечером и не может сразу записаться — он уходит. Онлайн-бронирование сильно повышает конверсию из рекламы.</p>
-                   </div>
-                </div>
-              </section>
-
-              {/* SYSTEM ELEMENTS — Light Editorial Look */}
-              <section id="system" className="pt-20 border-t border-gray-100 space-y-12">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Что должно быть в современной системе</h2>
-                <div className="grid gap-8 md:grid-cols-2">
-                   {[
-                     { t: 'Реклама', d: 'Meta Ads, Instagram, TikTok, локальный таргетинг' },
-                     { t: 'Посадочная страница', d: 'Понятный оффер, кейсы, отзывы, быстрый CTA' },
-                     { t: 'CRM Аналитика', d: 'Контроль заявок, стоимости клиента и окупаемости' },
-                     { t: 'Автоматизация', d: 'Напоминания, повторные записи, обработка лидов' }
-                   ].map(item => (
-                     <div key={item.t} className="p-6 bg-white border border-gray-100 rounded-xl">
-                        <span className="block font-bold mb-2">{item.t}</span>
-                        <span className="text-sm text-gray-500 font-medium leading-relaxed">{item.d} [2].</span>
-                     </div>
-                   ))}
-                </div>
-                <p className="text-lg leading-[1.85] text-gray-600">Когда реклама становится частью системы, бизнес получает стабильный поток, рост повторных записей и возможность масштабироваться без хаоса.</p>
-              </section>
-
-              {/* FAQ — Minimalist List */}
-              <section id="faq" className="pt-20 border-t border-gray-100 space-y-12">
-                <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Частые вопросы</h2>
-                <div className="space-y-12">
-                   {[
-                     { q: 'Почему реклама не окупается?', a: 'Проблема чаще не в рекламе, а в воронке: слабый оффер, неудобная запись, отсутствие CRM или аналитики.' },
-                     { q: 'Что важнее: реклама или CRM?', a: 'Одно без другого работает плохо. Реклама приводит людей, CRM помогает не терять их и превращать в постоянных клиентов.' },
-                     { q: 'Какой нужен бюджет?', a: 'Зависит от города и ниши, но для тестового запуска часто достаточно от $300–500 [13].' }
-                   ].map(item => (
-                     <div key={item.q} className="space-y-4">
-                        <h4 className="text-lg font-bold">{item.q}</h4>
-                        <p className="text-gray-500 leading-[1.8] font-medium">{item.a}</p>
-                     </div>
-                   ))}
-                </div>
-              </section>
-
-              {/* CONCLUSION */}
-              <section className="pt-20 border-t border-gray-100">
-                <p className="text-xl md:text-2xl font-medium leading-[1.6] text-[#1f1a17] mb-12">
-                  Бьюти-бизнес — это система. Когда реклама, сайт, CRM и обработка заявок работают вместе — поток клиентов становится стабильнее, а бизнес растет предсказуемо.
-                </p>
-                <div className="flex items-center gap-5 p-8 bg-white border border-gray-100 rounded-xl">
-                   <div className="h-14 w-14 rounded-full bg-gray-50 flex items-center justify-center text-[#e8a16b] font-bold text-sm">TN</div>
-                   <div>
-                      <p className="font-bold text-[#1f1a17]">Татьяна Ричманн</p>
-                      <p className="text-xs text-gray-400 font-medium">Стратег по системам привлечения клиентов для бьюти-бизнеса.</p>
-                   </div>
-                </div>
-              </section>
-
-            </div>
-          </article>
-
-          {/* 5. FUNCTIONAL SIDEBAR */}
-          <aside className="hidden lg:block">
-            <div className="sticky top-24 space-y-10">
-              <div className="border-l border-gray-100 pl-8 space-y-10">
-                <div className="space-y-6">
-                  <div className="text-[10px] font-bold text-gray-300 uppercase tracking-widest">Contents</div>
-                  <ul className="space-y-4 text-[13px] font-bold text-gray-400">
-                    <li className="text-black flex items-center gap-3">
-                      <div className="h-4 w-[2px] bg-[#e8a16b]"></div> 7 причин
-                    </li>
-                    <li className="hover:text-black transition-colors"><a href="#solutions">Решения</a></li>
-                    <li className="hover:text-black transition-colors"><a href="#system">Система</a></li>
-                    <li className="hover:text-black transition-colors"><a href="#faq">FAQ</a></li>
-                  </ul>
-                </div>
-
-                <div className="space-y-4">
-                   <div className="text-[10px] font-bold text-gray-300 uppercase tracking-widest">Reading time</div>
-                   <div className="text-xs font-bold">~8 minutes</div>
-                </div>
-              </div>
-
-            </div>
-          </aside>
-        </div>
-        {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
-        <section className="mx-auto max-w-5xl px-6 pb-20">
-          <AuthorBox message="Здравствуйте! Прочитала статью «Почему реклама не даёт результата». Моя ниша и город: " />
-          <RelatedLinks cases={similarCases()} articleHref="/blog/pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit" />
-        </section>
+        </Column>
       </main>
-
-      
-
-      
     </div>
   );
 }

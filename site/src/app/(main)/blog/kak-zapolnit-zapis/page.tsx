@@ -1,270 +1,215 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import AuthorBox from '@/components/AuthorBox';
-import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
-import MidCta from '@/components/MidCta';
-import ResponsiveImage from '@/components/ResponsiveImage';
+import RelatedLinks from '@/components/RelatedLinks';
+import { Column, EndCta, Faq, Figure, H2, Header, NumberLine, P, Steps, Table } from '@/components/editorial/Editorial';
+import { SITE_URL } from '@/lib/site';
 
-export const metadata = {
-  title: 'Как заполнить запись в новом салоне красоты в США за 6 недель без демпинга',
-  description:
-    'Стратегия 2026 для нового салона красоты в США: локальный таргет, Local SEO, high-ticket услуги, AI-автоматизация и рост LTV без скидок.',
+const SLUG = 'kak-zapolnit-zapis';
+const HERO = '/beauty-client-acquisition-strategy-funnel.jpg';
+const TITLE = 'Как заполнить запись в новом салоне красоты в США за 6 недель без демпинга';
+const DESCRIPTION =
+  'Стратегия 2026 для нового салона красоты в США: локальный таргет, Local SEO, дорогие услуги, автоматизация и повторные визиты без скидок. На примере новой парикмахерской: 78 клиентов и $15 450 выручки за 3 месяца.';
+const PUBLISHED = '2026-10-13';
+const MODIFIED = '2026-12-03';
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
+  openGraph: {
+    type: 'article',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [HERO],
+    publishedTime: PUBLISHED,
+    modifiedTime: MODIFIED,
+    authors: ['Татьяна Ричманн'],
+  },
 };
+
+const faq = [
+  {
+    q: 'Как быстро заполнить запись в новом салоне красоты?',
+    a: 'Показывать рекламу людям в радиусе 3–5 миль от салона, продвигать дорогие услуги, а не скидки, быстро отвечать по сценарию и сразу работать с повторными визитами. Новая парикмахерская в США так получила 78 новых клиентов за 3 месяца рекламы.',
+  },
+  {
+    q: 'Нужны ли скидки, чтобы заполнить запись?',
+    a: 'Скидки как основа продвижения приводят клиенток, которые приходят только за ценой, и снижают средний чек. Лучше работают конкретные услуги с понятным результатом, сезонные предложения и показ работы мастера в видео.',
+  },
+  {
+    q: 'Какой радиус рекламы выбрать для салона в США?',
+    a: 'Обычно 3–5 миль вокруг салона. Так реклама показывается тем, кто живёт, работает или часто бывает рядом и реально может прийти.',
+  },
+  {
+    q: 'Почему с рекламы есть сообщения, а записей нет?',
+    a: 'Чаще всего проблема в ответах. В новой парикмахерской в США люди спрашивали цену и уходили. После того как мы переписали ответы, из 309 обращений до кресла дошли 78 клиентов.',
+  },
+];
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: TITLE,
+  description: DESCRIPTION,
+  image: [`${SITE_URL}${HERO}`],
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED,
+  inLanguage: 'ru',
+  mainEntityOfPage: `${SITE_URL}/blog/${SLUG}`,
+  author: { '@type': 'Person', name: 'Татьяна Ричманн', url: `${SITE_URL}/about` },
+  publisher: { '@type': 'Person', name: 'Татьяна Ричманн', url: SITE_URL },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const L = 'text-[#a35f2c] underline decoration-1 underline-offset-2 hover:text-gray-900';
 
 export default function ArticlePage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-[#fff1e4] selection:text-[#e8a16b]">
-      <main>
-        <section className="bg-gradient-to-br from-[#fff8f1] via-white to-[#f8f2ea] px-6 py-12 lg:py-16">
-          <div className="mx-auto max-w-6xl">
-            <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-[#e8a16b]">
-              ← Назад к статьям
+    <div className="min-h-screen bg-white font-sans">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+
+      <main className="pb-20">
+        <Column>
+          <Header
+            kicker="Стратегия"
+            date={MODIFIED}
+            dateLabel="обновлено 3 декабря 2026"
+            title={TITLE}
+            lead="Новый салон открылся, ремонт сделан, профиль красивый, а кресла пустуют. Первое, что хочется сделать, это скидки. Рассказываю, как обойтись без них, на примере новой парикмахерской в США."
+          />
+
+          <Figure
+            wide
+            priority
+            src={HERO}
+            alt="Маркетолог показывает схему привлечения клиентов для нового салона красоты"
+            className="aspect-[16/9] object-[center_30%]"
+            caption="Запись в новом салоне заполняет не одна реклама, а связка: реклама, карты, ответы и повторные визиты. Фото иллюстративное"
+          />
+
+          <H2 id="istoriya">Новая парикмахерская и пустые кресла</H2>
+          <P>
+            Ко мне обратилась владелица нового парикмахерского салона в США. Салон открылся в мае, в ремонт и оформление профиля
+            вложили много сил. К октябрю она успела сменить нескольких таргетологов и потратить бюджет, а кресла оставались пустыми.
+          </P>
+          <P>
+            Вокруг работали другие салоны. Нужно было выделиться на их фоне и привести людей на дорогие процедуры со средним чеком
+            $150–200. Скидки в этой ситуации только закрепили бы образ «ещё одного салона подешевле».
+          </P>
+          <P>
+            Мы сделали ставку на видео, где видно процесс и мастера, настроили рекламу на двух языках, подключили TikTok и меняли
+            предложения под сезон и праздники. Когда пошли обращения, оказалось, что люди спрашивают цену и уходят. Мы вместе
+            разобрали переписки и переписали ответы.
+          </P>
+          <NumberLine value="78">
+            новых клиентов за 3 месяца. Из 309 обращений до кресла дошла четверть, выручка с первых визитов около $15 450.
+          </NumberLine>
+
+          <Figure
+            gif
+            src="/img/blog/kak-zapolnit-zapis/78-klientov.gif"
+            alt="78 из 309 обращений дошли до кресла"
+            caption="Новая парикмахерская в США: обращения и клиенты за 3 месяца рекламы"
+          />
+
+          <Table
+            head={['Показатель', 'За 3 месяца']}
+            rows={[
+              ['Расход на рекламу', '$2 500'],
+              ['Обращений', '309'],
+              ['Цена обращения', '$8'],
+              ['Новых клиентов', '78'],
+              ['Средний чек', '~$200'],
+              ['Выручка с первых визитов', '~$15 450'],
+            ]}
+            stack={false}
+            caption="Источник: рекламный кабинет Meta и данные салона"
+          />
+
+          <Figure
+            src="/img/blog/kak-zapolnit-zapis/kabinet-parikmaherskaya-ssha.png"
+            alt="Рекламный кабинет Meta парикмахерской в США: 309 переписок по $7,93"
+            caption="Рекламный кабинет парикмахерской: 309 переписок по $7,93. Названия кампаний скрыты"
+          />
+          <P>
+            Подробнее с макетами:{' '}
+            <Link href="/cases/keys-prodvizhenie-parikmaherskoj-v-ssha-meta-ads" className={L}>
+              кейс парикмахерской в США
             </Link>
+            . Ниже пять шагов, которые работают для нового салона в любом районе: в Бруклине, Санни-Айлс или Западном Голливуде.
+          </P>
 
-            <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-              <div>
-                <div className="mb-5 inline-flex rounded-full bg-[#fff1e4] px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#e8a16b]">
-                  Стратегия 2026
-                </div>
+          <H2 id="local">1. Реклама рядом с салоном и Local SEO</H2>
+          <P>
+            Реклама в Meta Ads настраивается по радиусу 3–5 миль вокруг салона. Так её видят люди, которые живут, работают или часто
+            бывают рядом. Но реклама не работает в вакууме: увидев объявление, клиентка почти всегда проверяет салон в Google.
+          </P>
+          <Steps
+            items={[
+              ['Видит рекламу', 'в Instagram или Facebook.'],
+              ['Переходит', 'в профиль или на сайт.'],
+              ['Ищет салон', 'в Google Maps.'],
+              ['Читает отзывы', 'и смотрит услуги.'],
+              ['Записывается.', 'Если на каком-то шаге пусто или неудобно, запись теряется.'],
+            ]}
+          />
 
-                <h1 className="text-4xl font-extrabold leading-[1.1] md:text-6xl">
-                  Как заполнить запись в новом салоне красоты в США за 6 недель без демпинга
-                </h1>
+          <H2 id="high-ticket">2. Дорогие услуги вместо низкого чека</H2>
+          <P>
+            Новому салону важно заполнить кресла не любыми услугами, а теми, что дают хорошую маржу: airtouch, балаяж, сложное
+            окрашивание, кератин, антивозрастные процедуры для лица. Одна такая клиентка может принести столько же, сколько несколько
+            простых визитов.
+          </P>
 
-                <p className="mt-6 max-w-2xl text-xl leading-relaxed text-gray-600">
-                  Стратегия 2026 для салонов в Бруклине, Санни-Айлс, Западном Голливуде и других конкурентных локациях США.
-                </p>
-              </div>
+          <H2 id="visual">3. Спокойный визуал вместо кричащих скидок</H2>
+          <P>
+            Аудитория в США хуже реагирует на агрессивную рекламу и баннеры «−50% только сегодня». Лучше работают чистые кадры, реальные
+            фото салона и работ, видео процесса. В парикмахерской мы отказались от статичных картинок: клиентке, которая выбирает
+            дорогую услугу, нужно увидеть мастера и результат.
+          </P>
 
-              <div className="overflow-hidden rounded-[40px] border border-[#f6dcc5] bg-[#fff1e4] shadow-sm">
-                <ResponsiveImage
-                  priority
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  src="/beauty-client-acquisition-strategy-funnel.jpg"
-                  alt="Маркетинг и стратегия привлечения клиентов для нового салона красоты в США"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
+          <H2 id="ai">4. Автоматизация и меньше неявок</H2>
+          <P>
+            Поток записей ещё не гарантирует прибыль. Неявки и поздние отмены съедают рабочее время мастера. Системы записи умеют
+            запрашивать подтверждение или депозит у тех, кто уже пропускал визиты, и напоминать о записи накануне.
+          </P>
+
+          <H2 id="ltv">5. Второй визит важнее первого</H2>
+          <P>
+            Прибыль приходит не с первой продажи, а с повторных визитов. С первого месяца стоит настроить напоминания о следующем
+            визите, сообщения после процедуры и CRM. Почему клиентки не приходят второй раз, я разобрала на 528 комментариях:{' '}
+            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>
+              почему клиенты перестали ходить в салон красоты
+            </Link>
+            .
+          </P>
+          <P>
+            Ещё по теме:{' '}
+            <Link href="/blog/oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov" className={L}>
+              ошибки в рекламе, из-за которых салоны теряют клиентов
+            </Link>
+            .
+          </P>
+
+          <H2 id="faq">Частые вопросы</H2>
+          <Faq items={faq} />
+
+          <EndCta
+            title={TITLE}
+            about="Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров в Израиле, США и Канаде. Открываете салон или запись пока не заполнена? Напишите нишу и город, и я скажу, с чего начать без скидок."
+          />
+
+          <div className="text-[16px] leading-6">
+            <RelatedLinks articleHref={`/blog/${SLUG}`} />
           </div>
-        </section>
-
-        <section className="bg-white px-6 py-12 lg:py-16">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_320px]">
-            <article className="min-w-0">
-              <div className="rounded-[32px] border border-[#f6dcc5] bg-[#fff8f1] p-6 shadow-sm lg:hidden">
-                <h2 className="text-xl font-black">Содержание статьи</h2>
-                <div className="mt-4 grid gap-3 text-sm font-semibold text-gray-700">
-                  <a href="#intro" className="hover:text-[#e8a16b]">Введение</a>
-                  <a href="#local" className="hover:text-[#e8a16b]">1. Гиперлокальный таргет и Local SEO</a>
-                  <a href="#high-ticket" className="hover:text-[#e8a16b]">2. Высокочековые услуги</a>
-                  <a href="#visual" className="hover:text-[#e8a16b]">3. Editorial-визуал</a>
-                  <a href="#ai" className="hover:text-[#e8a16b]">4. AI и no-shows</a>
-                  <a href="#ltv" className="hover:text-[#e8a16b]">5. LTV и удержание</a>
-                  <a href="#result" className="hover:text-[#e8a16b]">Результаты</a>
-                  <a href="#final" className="hover:text-[#e8a16b]">Вывод</a>
-                </div>
-              </div>
-
-              <div className="prose prose-lg mt-10 max-w-none prose-headings:font-black prose-headings:text-gray-900 prose-p:text-gray-700 prose-p:leading-8 prose-li:text-gray-700 prose-strong:text-gray-900">
-                <section id="intro">
-                  <p>
-                    Открытие нового салона красоты в США почти всегда сопровождается одной и той же проблемой: кресла пустуют,
-                    запись заполняется медленно, а владелец начинает думать о скидках как о единственном способе быстро привлечь клиентов.
-                    Особенно остро это ощущается в конкурентных районах — например, в Бруклине, Санни-Айлс или Западном Голливуде.
-                  </p>
-                  <p>
-                    Но демпинг — это не решение. Он привлекает нелояльных клиентов, снижает средний чек и обесценивает ваш бренд.
-                    Если салон с самого старта строит продвижение только на скидках, он формирует аудиторию, которая приходит не за качеством,
-                    сервисом и опытом, а только за низкой ценой.
-                  </p>
-                  <p>
-                    В 2026 году салон может заполнить запись за 6 недель и без демпинга, если выстроена система привлечения клиентов.
-                    Такая система опирается не на одну рекламу, а на связку из гиперлокального таргета, Local SEO, продвижения высокочековых услуг,
-                    визуального позиционирования, AI-автоматизации и работы с LTV.
-                  </p>
-                </section>
-
-                <section id="local">
-                  <h2>1. Гиперлокальный таргет и синергия с Local SEO</h2>
-                  <p>
-                    В 2026 году продвижение нового салона красоты в США не работает в вакууме. Чтобы получить запись,
-                    нужно не просто запускать рекламу, а усиливать её локальным присутствием в поиске.
-                  </p>
-                  <p>
-                    Реклама в Meta Ads настраивается строго по радиусу 3–5 миль вокруг салона. Это позволяет показываться
-                    людям, которые реально живут, работают или часто бывают рядом.
-                  </p>
-                </section>
-
-                <div className="my-10 rounded-[32px] border border-[#f6dcc5] bg-[#fff8f1] p-6 shadow-sm">
-                  <div className="mb-4 text-xs font-bold uppercase tracking-widest text-[#e8a16b]">Инфографика</div>
-                  <h3 className="text-2xl font-black">Как работает связка Local SEO + таргет</h3>
-                  <div className="mt-6 grid gap-4 md:grid-cols-5">
-                    {[
-                      'Реклама в Instagram/Facebook',
-                      'Переход в профиль или на сайт',
-                      'Поиск в Google Maps',
-                      'Просмотр отзывов и услуг',
-                      'Запись',
-                    ].map((item, index) => (
-                      <div key={item} className="rounded-2xl bg-white p-4 text-center shadow-sm">
-                        <div className="mb-3 text-sm font-bold text-[#e8a16b]">0{index + 1}</div>
-                        <div className="text-sm font-semibold leading-6 text-gray-700">{item}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <section id="high-ticket">
-                  <h2>2. Заполнение записи через высокочековые услуги</h2>
-                  <p>
-                    Если новый салон хочет выйти на стабильную выручку быстрее, нельзя строить продвижение только на низком среднем чеке.
-                    Важнее не просто заполнить кресла, а заполнить их услугами, которые дают хорошую маржу.
-                  </p>
-                  <ul>
-                    <li>Airtouch</li>
-                    <li>Balayage</li>
-                    <li>Сложные техники окрашивания</li>
-                    <li>Keratin treatment</li>
-                    <li>Anti-age facial procedures</li>
-                  </ul>
-                  <p>
-                    Один клиент на сложное окрашивание или премиальную процедуру может приносить салону столько же,
-                    сколько несколько простых и дешёвых услуг.
-                  </p>
-                </section>
-
-                <div className="my-10 rounded-[32px] border border-[#f6dcc5] bg-white p-6 shadow-sm">
-                  <div className="mb-4 text-xs font-bold uppercase tracking-widest text-[#e8a16b]">Читайте также</div>
-                  <Link href="/cases" className="text-xl font-black hover:text-[#e8a16b]">
-                    Смотреть кейсы по привлечению клиентов →
-                  </Link>
-                </div>
-
-                <section id="visual">
-                  <h2>3. Editorial-визуал вместо агрессивных скидок</h2>
-                  <p>
-                    В 2026 году аудитория в США стала заметно чувствительнее к качеству визуального контента.
-                    Люди хуже реагируют на агрессивную рекламу, слишком кричащие скидочные баннеры и контент,
-                    который выглядит дёшево, шаблонно или неестественно.
-                  </p>
-                  <p>
-                    Вместо креативов в стиле «-50% только сегодня» лучше использовать визуал, который выглядит как editorial:
-                    чистая композиция, акцент на результате, реальные фото салона и работ, минималистичные макеты.
-                  </p>
-                </section>
-
-                {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-                <MidCta
-                  text="Открываете салон в США? Напишите нишу и город, и я скажу, с чего начать, чтобы заполнить запись."
-                  message="Здравствуйте! Прочитала статью «Как заполнить запись в новом салоне». Моя ниша и город: "
-                />
-
-                <section id="ai">
-                  <h2>4. AI-автоматизация и снижение no-shows</h2>
-                  <p>
-                    Даже если салон получил поток заявок и записей, это ещё не гарантирует прибыль. Одна из самых недооценённых проблем — no-shows и поздние отмены.
-                  </p>
-                  <p>
-                    Современные системы записи и автоматизации могут анализировать историю поведения клиента и прогнозировать вероятность неявки,
-                    автоматически запрашивая подтверждение или депозит.
-                  </p>
-                </section>
-
-                <div className="my-10 rounded-[32px] border border-[#f6dcc5] bg-[#fff8f1] p-6 shadow-sm">
-                  <div className="mb-4 text-xs font-bold uppercase tracking-widest text-[#e8a16b]">Инфографика</div>
-                  <h3 className="text-2xl font-black">Как AI снижает no-shows</h3>
-                  <div className="mt-6 grid gap-4 md:grid-cols-4">
-                    {[
-                      'Запись клиента',
-                      'AI оценивает риск неявки',
-                      'Автоматическое подтверждение или депозит',
-                      'Меньше отмен и выше загрузка',
-                    ].map((item, index) => (
-                      <div key={item} className="rounded-2xl bg-white p-4 text-center shadow-sm">
-                        <div className="mb-3 text-sm font-bold text-[#e8a16b]">0{index + 1}</div>
-                        <div className="text-sm font-semibold leading-6 text-gray-700">{item}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <section id="ltv">
-                  <h2>5. Экономика LTV: почему второй визит важнее первого</h2>
-                  <p>
-                    Настоящая прибыль приходит не с первой продажи, а с повторных визитов. Если салон строит систему удержания,
-                    реклама становится гораздо выгоднее.
-                  </p>
-                  <p>
-                    Уже на старте важно внедрять напоминания о повторном визите, follow-up сообщения, CRM и работу с повторными касаниями.
-                  </p>
-                  <p>
-                    Почему клиентки не приходят второй раз и как их вернуть, я разобрала на 528 комментариях:{' '}
-                    <Link href="/blog/kuda-propali-klienty-salon-krasoty" className="font-bold text-[#e8a16b] underline">
-                      почему клиенты перестали ходить в салон красоты
-                    </Link>
-                    .
-                  </p>
-                </section>
-
-                <div className="my-10 rounded-[32px] border border-[#f6dcc5] bg-white p-6 shadow-sm">
-                  <div className="mb-4 text-xs font-bold uppercase tracking-widest text-[#e8a16b]">Читайте также</div>
-                  <Link href="/blog/oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov" className="text-xl font-black hover:text-[#e8a16b]">
-                    Ошибки в рекламе, из-за которых вы теряете клиентов →
-                  </Link>
-                </div>
-
-                <section id="result">
-                  <h2>Какие результаты может давать такая система</h2>
-                  <p>
-                    Когда новый салон красоты в США использует не разрозненные инструменты, а целостную систему,
-                    результаты становятся предсказуемыми и управляемыми.
-                  </p>
-                  <ul>
-                    <li>Рост числа обращений и заполнение записи</li>
-                    <li>Повышение загрузки мастеров</li>
-                    <li>Продажа высокочековых услуг и программ</li>
-                    <li>Снижение доли no-shows</li>
-                    <li>Рост LTV и общей прибыльности салона</li>
-                  </ul>
-                </section>
-
-                <section id="final">
-                  <h2>Вывод</h2>
-                  <p>
-                    Заполнить запись в новом салоне красоты в США за 6 недель без демпинга — реально, если работать через систему,
-                    а не через хаотичные скидки. Гиперлокальный таргет, Local SEO, high-ticket услуги, сильный визуал,
-                    AI-автоматизация и удержание клиентов дают устойчивый результат и помогают расти без обесценивания бренда.
-                  </p>
-                </section>
-              </div>
-
-            </article>
-
-            <aside className="hidden lg:block">
-              <div className="sticky top-24 space-y-6">
-                <div className="rounded-[28px] border border-[#f6dcc5] bg-[#fff8f1] p-6 shadow-sm">
-                  <div className="text-xs font-bold uppercase tracking-widest text-[#e8a16b]">Содержание</div>
-                  <div className="mt-4 space-y-3 text-sm font-semibold text-gray-700">
-                    <a href="#local" className="block hover:text-[#e8a16b]">Гиперлокальный таргет</a>
-                    <a href="#high-ticket" className="block hover:text-[#e8a16b]">Высокочековые услуги</a>
-                    <a href="#visual" className="block hover:text-[#e8a16b]">Editorial-визуал</a>
-                    <a href="#ai" className="block hover:text-[#e8a16b]">AI и no-shows</a>
-                    <a href="#ltv" className="block hover:text-[#e8a16b]">LTV и удержание</a>
-                  </div>
-                </div>
-
-              </div>
-            </aside>
-          </div>
-        </section>
-        {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
-        <section className="mx-auto max-w-5xl px-6 pb-20">
-          <AuthorBox message="Здравствуйте! Прочитала статью «Как заполнить запись в новом салоне красоты в США». Моя ниша и город: " />
-          <RelatedLinks cases={similarCases()} articleHref="/blog/kak-zapolnit-zapis" />
-        </section>
+        </Column>
       </main>
-
     </div>
   );
 }
