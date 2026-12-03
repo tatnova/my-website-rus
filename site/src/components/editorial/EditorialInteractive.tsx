@@ -103,7 +103,7 @@ function Calc({ title, children }: { title: string; children: React.ReactNode })
   );
 }
 
-const usd = (n: number) => (Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : '—');
+const usd = (n: number) => (Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('ru-RU') : '—');
 
 /** Сколько стоят неявки: записи в неделю × доля неявок × средний чек × 52 недели. */
 export function NoShowCalculator() {
@@ -151,7 +151,7 @@ export function ClientCostCalculator() {
         items={[
           [usd(client), 'стоит одна пришедшая клиентка'],
           [usd(yearRevenue), 'выручка с неё за год с учётом возвратов'],
-          [Number.isFinite(yearRevenue / client) ? '$' + (yearRevenue / client).toFixed(1) : '—', 'выручки на каждый $1 рекламы за год'],
+          [Number.isFinite(yearRevenue / client) ? '$' + (yearRevenue / client).toFixed(1).replace('.', ',') : '—', 'выручки на каждый $1 рекламы за год'],
         ]}
         note="По умолчанию: $50 за обращение (медиана бьюти по WordStream, 2026) и 45% возвратов (средний салон по Boulevard). Остальное подставьте своё."
       />
