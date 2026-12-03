@@ -6,6 +6,46 @@ export type ArticleCard = { title: string; description: string; href: string; im
 
 export const PAGE_ARTICLES: ArticleCard[] = [
   {
+    title: 'Как привлечь клиентов в салон красоты в 2027 году: 10 способов с цифрами',
+    description:
+      'Профиль Google и отзывы, ChatGPT и ИИ-поиск, реклама в Instagram и Google, маркетплейсы, рекомендации и своя база. Цифры 2026 года и калькулятор стоимости клиентки.',
+    href: '/blog/kak-privlech-klientov-v-salon-krasoty-2027',
+    image: '/kak-privlech-klientov-v-salon-krasoty-2027.jpg',
+    category: 'Клиенты',
+  },
+  {
+    title: 'Клиенты пишут, но не записываются: что отвечать на «сколько стоит» и 10 скриптов для администратора',
+    description:
+      'Исследования о скорости ответа и психологии цены, 10 скриптов на русском и английском, аудит переписки за 15 минут и калькулятор потерь.',
+    href: '/blog/klienty-pishut-no-ne-zapisyvayutsya',
+    image: '/klienty-pishut-no-ne-zapisyvayutsya.jpg',
+    category: 'Запись',
+  },
+  {
+    title: 'Рассылка клиентам салона красоты: когда напоминать о себе и 10 готовых текстов',
+    description:
+      'Три сезона, когда клиентки сами возвращаются, кому и как часто писать, и 10 текстов для WhatsApp и SMS, в том числе для тех, кто давно не приходил.',
+    href: '/blog/rassylka-klientam-salona-krasoty',
+    image: '/rassylka-klientam-salona-krasoty.jpg',
+    category: 'Клиенты',
+  },
+  {
+    title: 'Клиенты записываются и не приходят: брать ли предоплату в салоне красоты',
+    description:
+      'С кого брать предоплату, сколько, как написать правила отмены, 4 готовых сообщения и калькулятор, сколько стоят неявки.',
+    href: '/blog/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata',
+    image: '/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata.jpg',
+    category: 'Запись',
+  },
+  {
+    title: 'Напоминание о записи клиенту: шаблоны сообщений и приложения для салона красоты',
+    description:
+      'Когда напоминать, 6 шаблонов для WhatsApp и SMS на русском и английском и что проверить в программе записи.',
+    href: '/blog/napominanie-o-zapisi-klientu-shablony',
+    image: '/napominanie-o-zapisi-klientu-shablony.jpg',
+    category: 'Запись',
+  },
+  {
     title: 'Работать ли салону красоты 31 декабря и поднимать ли цены',
     description:
       'Кому из салонов выгодно работать 31 декабря, где граница праздничной наценки и план на последние две недели года с цифрами по декабрю.',
