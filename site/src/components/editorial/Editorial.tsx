@@ -241,9 +241,9 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /** Конец статьи: кто пишет и одна кнопка WhatsApp с готовым текстом по названию статьи. */
-export function EndCta({ title, about }: { title: string; about?: string }) {
+export function EndCta({ title, about, message }: { title: string; about?: string; /** Свой текст для WhatsApp, например для кейса */ message?: string }) {
   const s = getSettings();
-  const wa = `https://wa.me/${s.whatsapp_phone}?text=${encodeURIComponent(`Здравствуйте! Прочитала статью «${title}». Моя ниша и город: `)}`;
+  const wa = `https://wa.me/${s.whatsapp_phone}?text=${encodeURIComponent(message ?? `Здравствуйте! Прочитала статью «${title}». Моя ниша и город: `)}`;
   return (
     <section className="mt-16 border-t border-gray-200 pt-8">
       <div className="flex items-center gap-4">
