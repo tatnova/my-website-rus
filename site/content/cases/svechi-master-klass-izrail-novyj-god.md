@@ -25,8 +25,8 @@ conversion: ""
 avg_check: ""
 revenue: ""
 profit: ""
-cover: "/uploads/cases/svechi-master-klass-izrail/cover.jpg"
-cover_alt: "Новогодняя свеча в бокале, сделанная на мастер-классе в Бат-Яме"
+cover: "/uploads/cases/svechi-master-klass-izrail/cover-lux.jpg"
+cover_alt: "Свеча ручной работы в стеклянном стакане на золотом новогоднем фоне"
 proof: []
 creatives: []
 old_urls: []
@@ -40,7 +40,7 @@ order: 5
 <p>Мастер проводит мастер-классы по свечам ручной работы в Бат-Яме: за 2,5 часа человек делает свою свечу и забирает её домой. Приносить ничего не нужно. Группы небольшие, до 6 человек, по будням вечером и по выходным днём.</p>
 <p>Рекламу она уже запускала раньше, сама и с другим специалистом. Ей хотелось быстро успеть на праздничный сезон: Ханука, Новый год, подарки. Задача звучала так: чтобы до декабря люди записывались, а не только спрашивали цену.</p>
 
-<figure><img src="/uploads/cases/svechi-master-klass-izrail/cover.jpg" alt="Новогодняя свеча в бокале, сделанная на мастер-классе в Бат-Яме" style="max-width:320px;margin:0 auto;display:block"><figcaption style="text-align:center">Новогодняя свеча в бокале, работа мастера</figcaption></figure>
+<figure><img src="/uploads/cases/svechi-master-klass-izrail/cover-lux.jpg" alt="Свеча ручной работы в стеклянном стакане на золотом новогоднем фоне" style="max-width:320px;margin:0 auto;display:block"><figcaption style="text-align:center">Новогодняя свеча в стеклянном стакане</figcaption></figure>
 
 <h2>Что показала прошлая реклама</h2>
 <p>Перед запуском я разобрала все её объявления с прошлого года. Три вывода определили всю стратегию:</p>
