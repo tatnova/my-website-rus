@@ -10,8 +10,8 @@ const HERO = '/mertvyj-yanvar-v-salone-krasoty.jpg';
 const TITLE = 'Мёртвый январь в салоне красоты: что работает вместо скидок';
 const DESCRIPTION =
   'Мёртвый январь в салоне красоты: почему скидка не возвращает клиенток, сколько она стоит салону и 5 вещей, которые работают вместо неё. Акции на январь без потери чека, с цифрами по США, Европе и Израилю.';
-const PUBLISHED = '2026-12-01';
-const MODIFIED = '2026-12-01';
+const PUBLISHED = '2026-12-03';
+const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
