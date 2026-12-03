@@ -6,9 +6,15 @@ import { relatedArticles } from '@/lib/articles';
 // Перелинковка внизу кейса или статьи: «Похожие кейсы» (сначала той же ниши) и «Статьи по теме».
 export function similarCases(current?: Case, count = 3): Case[] {
   const all = getCases().filter((c) => c.slug !== current?.slug && c.cover);
-  const same = current ? all.filter((c) => c.niches.some((n) => current.niches.includes(n))) : [];
-  const rest = all.filter((c) => !same.includes(c));
-  return [...same, ...rest].slice(0, count);
+  if (!current) return all.slice(0, count);
+  // Сначала та же ниша, затем та же страна; внутри — исходный порядок (свежие выше).
+  const score = (c: Case) =>
+    (c.niches.some((n) => current.niches.includes(n)) ? 2 : 0) + (c.country && c.country === current.country ? 1 : 0);
+  return all
+    .map((c, i) => ({ c, i, s: score(c) }))
+    .sort((a, b) => b.s - a.s || a.i - b.i)
+    .slice(0, count)
+    .map((x) => x.c);
 }
 
 export default function RelatedLinks({

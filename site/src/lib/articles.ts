@@ -57,11 +57,9 @@ export const PAGE_ARTICLES: ArticleCard[] = [
 
 // Все статьи: со своими страницами и из content/articles/ (Pages CMS), свежие первыми.
 export function allArticles(): ArticleCard[] {
-  const [latest, ...rest] = PAGE_ARTICLES;
   return [
-    latest,
+    ...PAGE_ARTICLES,
     ...getArticles().map((a) => ({ title: a.title, description: a.description, href: `/blog/${a.slug}`, image: a.cover, category: a.category })),
-    ...rest,
   ];
 }
 
