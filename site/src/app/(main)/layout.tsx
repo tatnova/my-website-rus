@@ -7,6 +7,8 @@ import { geistSans } from "@/lib/fonts";
 import "../globals.css";
 import { ADSENSE } from "@/lib/partners";
 
+const IMPACT_SITE_VERIFICATION = "81b46f5a-b802-42a7-9e73-0fc545e8e2e5";
+
 
 const SITE_NAME = "Татьяна Ричманн";
 const SITE_DESCRIPTION =
@@ -86,6 +88,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <TrackingHead />
+        {/* Подтверждение сайта в партнёрской сети Impact (Canva, Freepik, Wix, CapCut).
+            Impact ищет атрибут value, поэтому он стоит рядом с обычным content. */}
+        <meta
+          name="impact-site-verification"
+          content={IMPACT_SITE_VERIFICATION}
+          {...({ value: IMPACT_SITE_VERIFICATION } as Record<string, string>)}
+        />
 
         <SiteShell>{children}</SiteShell>
         <TrackingBanner />
