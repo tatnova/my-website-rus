@@ -1,10 +1,7 @@
-/* eslint-disable @next/next/no-img-element -- маленькие аватары 192px, готовые webp */
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import ResponsiveImage from '@/components/ResponsiveImage';
-import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks from '@/components/RelatedLinks';
-import { Checklist, MarkupPoll, NicheCalendar } from '@/components/Dec31Widgets';
+import { Bars, Checks, Column, EndCta, Faq, Figure, H2, Header, NumberLine, P, Quote, Steps, Table } from '@/components/editorial/Editorial';
 import { SITE_URL } from '@/lib/site';
 
 const SLUG = 'rabotat-li-salonu-krasoty-31-dekabrya';
@@ -13,7 +10,7 @@ const TITLE = 'Работать ли салону красоты 31 декабр
 const DESCRIPTION =
   'Работать ли салону красоты 31 декабря, как составить график на новогодние праздники и где граница праздничной наценки. Что решают владельцы, у которых клиентки не обижаются: цифры по декабрю и план.';
 const PUBLISHED = '2026-11-19';
-const MODIFIED = '2026-11-20';
+const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -30,84 +27,7 @@ export const metadata: Metadata = {
   },
 };
 
-type Voice = {
-  avatar: string;
-  name: string;
-  alt: string;
-  quote: string;
-  more?: string;
-  conclusion: string;
-};
-
-function VoiceBubble({ v }: { v: Voice }) {
-  return (
-    <figure className="mt-8 rounded-[28px] bg-[#fff8f1] p-5 md:p-7">
-      <div className="flex items-start gap-4">
-        <img
-          src={v.avatar}
-          alt={v.alt}
-          width={64}
-          height={64}
-          loading="lazy"
-          decoding="async"
-          className="h-14 w-14 shrink-0 rounded-full border-2 border-white object-cover shadow-md md:h-16 md:w-16"
-        />
-        <div className="min-w-0 flex-1">
-          <blockquote className="relative rounded-2xl rounded-tl-sm bg-white px-5 py-4 text-[18px] font-semibold leading-7 text-gray-900 shadow-sm">
-            {v.quote}
-          </blockquote>
-          <figcaption className="mt-2 pl-1 text-sm font-semibold text-gray-500">{v.name}</figcaption>
-        </div>
-      </div>
-      {v.more && <p className="mt-4 text-sm leading-6 text-gray-600 md:pl-20">{v.more}</p>}
-      <p className="mt-3 border-l-4 border-[#e8a16b] pl-4 text-[17px] font-bold leading-7 text-gray-900 md:ml-20">{v.conclusion}</p>
-    </figure>
-  );
-}
-
-const voices: Record<string, Voice> = {
-  fifty: {
-    avatar: '/img/blog/31-dekabrya/kosmetolog-2.webp',
-    name: 'Бьюти-мастер, обсуждение в соцсетях',
-    alt: 'Мастер подняла цены на 30 декабря на 50%: мнение мастера',
-    quote: 'Подняла прайс на 30 декабря на 50% и получила «столько возмущений»',
-    more: 'Теперь она спрашивает коллег, одна ли она так делает. В соседнем обсуждении того же вопроса за 4 дня 30 тысяч просмотров и 77 ответов.',
-    conclusion: 'Вопрос не «работать ли», а «как работать, чтобы клиентка вернулась в январе».',
-  },
-  makeup: {
-    avatar: '/img/blog/31-dekabrya/vizazhist.webp',
-    name: 'Визажист',
-    alt: 'Визажист о праздничной наценке 31 декабря',
-    quote: '«Да хоть на 200%. Нас никто не спрашивает, когда поднимают цены на бензин»',
-    more: 'Парикмахер в том же обсуждении напоминает, что работу в праздник наёмным сотрудникам и так оплачивают минимум вдвое.',
-    conclusion: 'Мастера правы, что праздничный день стоит дороже. Вопрос в том, кто за него платит.',
-  },
-  hair: {
-    avatar: '/img/blog/31-dekabrya/parikmaher.webp',
-    name: 'Парикмахер',
-    alt: 'Парикмахер о работе 31 декабря: укладки',
-    quote: '31-го спрашивают укладки',
-    more: 'Окрашивание и стрижки клиентки стараются сделать за 1–2 недели до праздника, а в последний день идут за укладкой.',
-    conclusion: 'Для парикмахерской 31 декабря один из самых денежных дней года.',
-  },
-  cosmo: {
-    avatar: '/img/blog/31-dekabrya/kosmetolog-1.webp',
-    name: 'Косметолог',
-    alt: 'Косметолог о последней неделе декабря',
-    quote: 'В последнюю неделю декабря в ботоксе особой нужды нет',
-    more: 'Мастер перманентного макияжа пишет, что к 25 декабря у неё уже затишье, а косметологи закрываются с 30 декабря по 4 января.',
-    conclusion: 'Для клиники деньги в первых трёх неделях декабря, а не 31-го.',
-  },
-};
-
-const phorest = [
-  { label: 'Услуги', value: 13 },
-  { label: 'Клиентки', value: 9 },
-  { label: 'Розница', value: 107 },
-  { label: 'Подарочные сертификаты', value: 508 },
-];
-
-const plan = [
+const plan: [string, string][] = [
   ['Решите график до 1 декабря.', 'Спросите мастеров, кто готов работать 29–31 декабря и до какого часа. Тех, кто выходит, мотивируйте доплатой от салона, а не наценкой для клиенток.'],
   ['Обычный прайс в рабочие часы.', 'Если доплата нужна, привяжите её к условию: ранний или поздний час, срочная запись. Напишите об этом одной строкой при записи заранее, а не в день визита.'],
   ['Откройте запись на укладки и макияж на 29–31 декабря уже в начале месяца.', 'Отдельно покажите вечерние слоты, их разбирают первыми.'],
@@ -157,31 +77,6 @@ const faq = [
   },
 ];
 
-const cases = [
-  {
-    href: '/cases/keis-salon-krasoty-illinois-794-obrashcheniya-160-klientov',
-    place: 'Салон красоты, Чикаго',
-    big: '160',
-    unit: 'новых клиентов за 2,5 месяца',
-    text: '794 обращения, клиент около $45 при среднем чеке около $150. Одна клиентка приносит $300–600 и больше.',
-  },
-  {
-    href: '/cases/spa-salon-california-256-clients',
-    place: 'Спа-салон, Калифорния',
-    big: '256',
-    unit: 'клиентов',
-    text: '$17 920 выручки только с первых визитов, часть клиентов осталась на процедуры с чеком до $250.',
-  },
-];
-
-function Section({ id, children }: { id?: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="scroll-mt-24">
-      {children}
-    </section>
-  );
-}
-
 const articleJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
@@ -202,276 +97,179 @@ const faqJsonLd = {
   mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 };
 
+const L = 'text-[#a35f2c] underline decoration-1 underline-offset-2 hover:text-gray-900';
+
 export default function ArticlePage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-[#fff1e4] selection:text-[#e8a16b]">
+    <div className="min-h-screen bg-white font-sans">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <main>
-        <section className="relative isolate overflow-hidden">
-          <ResponsiveImage
+      <main className="pb-20">
+        <Column>
+          <Header
+            kicker="Декабрь"
+            date={PUBLISHED}
+            dateLabel="19 ноября 2026"
+            title={TITLE}
+            lead="Каждый ноябрь мастера и владельцы салонов спорят об одном: выходить ли 31 декабря и брать ли за этот день больше. Ответ зависит от того, что у вас за салон. Для парикмахерской и визажиста это один из самых денежных дней года, у клиники косметологии пик проходит раньше."
+          />
+
+          <Figure
+            wide
             priority
-            sizes="100vw"
             src={HERO}
             alt="Парикмахер делает праздничную укладку клиентке 31 декабря, на фоне новогодняя ёлка"
-            className="absolute inset-0 -z-10 h-full w-full object-cover object-[65%_center]"
+            caption="31 декабря клиентки идут за укладкой, а окрашивание и стрижку стараются сделать за 1–2 недели до праздника"
+            className="aspect-[16/9]"
           />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/65 to-black/25" />
-          <div className="mx-auto max-w-6xl px-6 pb-14 pt-10 text-white md:pb-24 md:pt-14">
-            <Link href="/blog" className="text-sm font-bold uppercase tracking-widest text-[#f2c29b]">
-              ← Все статьи
-            </Link>
-            <div className="mt-10 max-w-3xl">
-              <div className="inline-flex rounded-full bg-white/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#f2c29b] backdrop-blur">
-                Декабрь · <time dateTime={PUBLISHED}>19 ноября 2026</time>
-              </div>
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] md:text-6xl">{TITLE}</h1>
-              <p className="mt-4 text-xl font-bold text-[#f2c29b] md:text-2xl">Что решают владельцы, у которых клиентки не обижаются</p>
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
-                Работать ли салону красоты 31 декабря, какой поставить график на новогодние праздники и нужна ли праздничная наценка? Этот вопрос каждый ноябрь всплывает
-                в соцсетях и в разговорах мастеров и владельцев. Ответ зависит от того, что у вас за салон: для парикмахерской и
-                визажиста 31 декабря один из самых денежных дней года, для клиники косметологии пик проходит раньше.
-              </p>
-            </div>
-            <div className="mt-10 grid max-w-3xl grid-cols-3 gap-3 md:gap-4">
-              {[
-                ['30 тыс.', 'просмотров одного обсуждения за 4 дня'],
-                ['>10%', 'годовой выручки салона в декабре'],
-                ['20%', 'записей на 31-е за последние сутки'],
-              ].map(([big, small]) => (
-                <div key={big} className="rounded-2xl bg-white/10 p-4 backdrop-blur md:p-5">
-                  <div className="text-2xl font-black text-[#f2c29b] md:text-4xl">{big}</div>
-                  <div className="mt-1 text-xs leading-snug text-white/75 md:text-sm">{small}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        <div className="mx-auto max-w-3xl px-6 py-12 md:py-16">
-          <div className="rounded-[28px] border-l-4 border-[#e8a16b] bg-[#fff8f1] p-6 md:p-8">
-            <div className="text-xs font-bold uppercase tracking-widest text-[#c97d45]">Главный вывод</div>
-            <p className="mt-3 text-xl font-bold leading-relaxed md:text-2xl">
-              31 декабря выгодно работать не всем, а наценка 50% приносит возмущение, а не выручку.
-            </p>
-            <p className="mt-3 text-[17px] leading-8 text-gray-700">
-              Обычный прайс в рабочие часы, доплата мастерам от салона и запись на январь прямо в кресле дают больше, чем разовая
-              наценка в один день.
-            </p>
-          </div>
+          <P>
+            Одна мастер подняла прайс на 30 декабря на 50% и потом спрашивала коллег, одна ли она так делает. Цены она подняла, но
+            выручки не получила:
+          </P>
+          <Quote who="Бьюти-мастер, обсуждение в соцсетях">Подняла прайс на 30 декабря на 50% и получила «столько возмущений»</Quote>
+          <NumberLine value="30 тыс.">просмотров и 77 ответов за 4 дня собрало соседнее обсуждение того же вопроса.</NumberLine>
+          <P>
+            Значит, вопрос волнует многих, и он не в том, работать ли 31-го, а в том, как работать, чтобы клиентка вернулась в
+            январе. Ниже разбираю, что решают владельцы, у которых клиентки не обижаются.
+          </P>
 
-          <VoiceBubble v={voices.fifty} />
-
-          <nav className="mt-10 rounded-[28px] border border-[#f6dcc5] p-6">
-            <div className="text-sm font-black uppercase tracking-widest text-gray-500">Содержание</div>
-            <ol className="mt-4 grid gap-2 text-[16px] font-semibold text-gray-700 md:grid-cols-2">
-              <li><a href="#dekabr-v-cifrah" className="hover:text-[#c97d45]">Сколько салон зарабатывает в декабре</a></li>
-              <li><a href="#komu-rabotat" className="hover:text-[#c97d45]">График салона на новогодние праздники</a></li>
-              <li><a href="#nacenka" className="hover:text-[#c97d45]">Праздничная наценка в салоне</a></li>
-              <li><a href="#plan" className="hover:text-[#c97d45]">План на последние две недели</a></li>
-              <li><a href="#chek-list" className="hover:text-[#c97d45]">Чек-лист на 1 декабря</a></li>
-              <li><a href="#faq" className="hover:text-[#c97d45]">Частые вопросы</a></li>
+          <nav aria-label="Содержание" className="mt-10 border-y border-gray-200 py-5 text-[17px]">
+            <div className="text-[15px] text-gray-500">В статье</div>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 marker:text-gray-400">
+              <li><a href="#dekabr-v-cifrah" className={L}>Сколько салон зарабатывает в декабре</a></li>
+              <li><a href="#komu-rabotat" className={L}>Кому работать 31 декабря</a></li>
+              <li><a href="#nacenka" className={L}>Праздничная наценка: где граница</a></li>
+              <li><a href="#plan" className={L}>План на последние две недели</a></li>
+              <li><a href="#chek-list" className={L}>Чек-лист на 1 декабря</a></li>
+              <li><a href="#faq" className={L}>Частые вопросы</a></li>
             </ol>
           </nav>
 
-          <Section id="dekabr-v-cifrah">
-            <h2 className="mt-14 text-3xl font-black md:text-4xl">Сколько салон зарабатывает в декабре</h2>
-            <p className="mt-4 text-[18px] leading-8 text-gray-700">
-              По данным Phorest (6 000+ салонов, 2019), декабрь самый денежный месяц: салон получает в нём больше 10% годовой
-              выручки, хотя средний месяц даёт 8,3%.
-            </p>
-
-            <div className="mt-8 rounded-[28px] bg-[#1f1712] p-6 text-white md:p-7">
-              <div className="text-xs font-bold uppercase tracking-widest text-[#f2c29b]">Доля годовой выручки за месяц</div>
-              <div className="mt-6 space-y-4">
-                <div>
-                  <div className="flex justify-between text-sm text-white/70"><span>Декабрь</span><span className="font-bold text-[#f2c29b]">больше 10%</span></div>
-                  <div className="mt-2 h-4 rounded-full bg-white/10"><div className="h-4 rounded-full bg-[#e8a16b]" style={{ width: '100%' }} /></div>
-                </div>
-                <div>
-                  <div className="flex justify-between text-sm text-white/70"><span>Средний месяц</span><span className="font-bold text-white">8,3%</span></div>
-                  <div className="mt-2 h-4 rounded-full bg-white/10"><div className="h-4 rounded-full bg-white/60" style={{ width: '83%' }} /></div>
-                </div>
-              </div>
-
-              <div className="mt-10 text-xs font-bold uppercase tracking-widest text-[#f2c29b]">Насколько декабрь больше обычного месяца</div>
-              <div className="mt-6 space-y-4">
-                {phorest.map((p) => (
-                  <div key={p.label}>
-                    <div className="flex justify-between text-sm text-white/70">
-                      <span>{p.label}</span>
-                      <span className="font-bold text-[#f2c29b]">+{p.value}%</span>
-                    </div>
-                    <div className="mt-2 h-4 rounded-full bg-white/10">
-                      <div className="h-4 rounded-full bg-[#e8a16b]" style={{ width: `${Math.max(3, (p.value / 508) * 100)}%` }} />
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-5 text-xs text-white/60">Источник: Phorest, 6 000+ салонов, 2019</p>
-            </div>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
-              <div className="rounded-[24px] border border-[#f6dcc5] bg-white p-6 shadow-sm">
-                <div className="text-xs font-bold uppercase tracking-widest text-gray-500">Декабрь к ноябрю, Франция 2024</div>
-                <div className="mt-5 flex items-end gap-6">
-                  {[
-                    ['Укладки', 28],
-                    ['Окрашивание', 27],
-                  ].map(([label, v]) => (
-                    <div key={label} className="flex flex-1 flex-col items-center">
-                      <div className="text-2xl font-black text-[#c97d45]">+{v}%</div>
-                      <div className="mt-2 flex h-28 w-full items-end rounded-xl bg-[#fff1e4]">
-                        <div className="w-full rounded-xl bg-[#e8a16b]" style={{ height: `${Number(v) * 3}%` }} />
-                      </div>
-                      <div className="mt-2 text-sm font-semibold text-gray-700">{label}</div>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-4 text-xs text-gray-500">Источник: Planity</p>
-              </div>
-              <div className="flex flex-col items-center rounded-[24px] border border-[#f6dcc5] bg-white p-6 text-center shadow-sm">
-                <div className="text-xs font-bold uppercase tracking-widest text-gray-500">Записи на 31 декабря</div>
-                <div
-                  className="mt-5 flex h-36 w-36 items-center justify-center rounded-full"
-                  style={{ background: 'conic-gradient(#e8a16b 0 20%, #fff1e4 20% 100%)' }}
-                  role="img"
-                  aria-label="20% записей на 31 декабря сделаны за последние сутки"
-                >
-                  <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-white">
-                    <span className="text-3xl font-black text-[#c97d45]">20%</span>
-                  </div>
-                </div>
-                <p className="mt-4 text-[15px] font-semibold leading-6 text-gray-700">
-                  сделаны за последние сутки. Свободное окно в этот день заполняется, если клиентка о нём узнает.
-                </p>
-                <p className="mt-2 text-xs text-gray-500">Источник: Planity</p>
-              </div>
-            </div>
-          </Section>
-
-          <Section id="komu-rabotat">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">График салона на новогодние праздники: кому работать 31 декабря</h2>
-            <p className="mt-4 text-[18px] leading-8 text-gray-700">
-              Для салонов в Израиле и США вопрос особенно острый: 31 декабря там обычный рабочий день, а клиентки всё равно
-              празднуют Новый год и хотят укладку и макияж к вечеру. Нажмите на свою нишу: календарь покажет, на какие дни декабря приходятся деньги.
-            </p>
-            <NicheCalendar />
-            <VoiceBubble v={voices.hair} />
-
-            <figure className="mt-8 overflow-hidden rounded-[28px]">
-              <ResponsiveImage
-                src="/vecher-31-dekabrya-makiyazh-ukladka.jpg"
-                alt="Клиентка с вечерним макияжем и укладкой перед новогодним вечером у зеркала"
-                sizes="(min-width: 768px) 720px, 100vw"
-                className="h-72 w-full object-cover md:h-96"
-              />
-              <figcaption className="bg-[#fff8f1] px-5 py-4 text-[15px] leading-6 text-gray-700">
-                Визажисты пишут, что клиентки хотят макияж ближе к выходу: «чем позднее, тем лучше». Вечерние слоты 31-го разбирают
-                первыми.
-              </figcaption>
-            </figure>
-
-            <VoiceBubble v={voices.cosmo} />
-          </Section>
-
-          <Section id="nacenka">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">Праздничная наценка в салоне: где граница</h2>
-            <p className="mt-4 text-[18px] leading-8 text-gray-700">В обсуждениях мастера разделились на три лагеря.</p>
-            <VoiceBubble v={voices.makeup} />
-            <MarkupPoll />
-            <p className="mt-8 text-[18px] leading-8 text-gray-700">
-              Мастер, которая подняла цены на 50%, получила возмущение, а не выручку. Для салона с постоянными клиентками риск
-              больше, чем разовые +50% за один день.
-            </p>
-          </Section>
-
-          <Section id="plan">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">Что сделать в салоне: план на последние две недели декабря</h2>
-            <ol className="mt-8 space-y-4">
-              {plan.map(([t, d], i) => (
-                <li key={t} className="flex gap-4 rounded-[24px] border border-[#f6dcc5] bg-white p-5 shadow-sm">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#fff1e4] text-lg font-black text-[#c97d45]">{i + 1}</span>
-                  <span className="pt-1.5 text-[17px] leading-8 text-gray-700">
-                    <strong className="text-gray-900">{t}</strong> {d}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-8 text-[17px] leading-8 text-gray-700">
-              Если салон отвечает на сообщения вручную, в последнюю неделю декабря часть заявок теряется просто потому, что
-              администратор занят. Здесь помогает ИИ-сотрудник, который отвечает клиенткам в мессенджере круглосуточно, показывает
-              свободные окна на 29–31 декабря и записывает в лист ожидания.
-            </p>
-            <p className="mt-6 text-[17px] leading-8 text-gray-700">
-              Если клиентки, которые пришли в декабре, потом не возвращаются, прочитайте,{' '}
-              <Link href="/blog/kuda-propali-klienty-salon-krasoty" className="font-bold text-[#c97d45] underline">
-                почему клиенты перестали ходить в салон
-              </Link>{' '}
-              и как их вернуть. А как салон массажа в Израиле заполнял запись через рекламу и WhatsApp, видно в кейсе{' '}
-              <Link href="/cases/massazh-israel-740-zayavok" className="font-bold text-[#c97d45] underline">
-                «740 заявок для массажа в Израиле»
-              </Link>
-              .
-            </p>
-          </Section>
-
-          <Section id="chek-list">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">Короткий чек-лист на 1 декабря</h2>
-            <p className="mt-4 text-[18px] leading-8 text-gray-700">Отмечайте, что уже сделано.</p>
-            <Checklist items={checklist} />
-          </Section>
-
-          <Section id="faq">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">Частые вопросы о работе салона в новогодние праздники</h2>
-            <div className="mt-6 divide-y divide-[#f6dcc5] rounded-[28px] border border-[#f6dcc5]">
-              {faq.map((f) => (
-                <details key={f.q} className="group p-5 md:p-6">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-lg font-bold">
-                    <h3>{f.q}</h3>
-                    <span className="mt-1 text-[#c97d45] transition group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mt-3 text-[16px] leading-7 text-gray-700">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </Section>
-
-          <AuthorBox
-
-            message="Здравствуйте! Прочитала статью «Работать ли салону красоты 31 декабря и поднимать ли цены». Моя ниша и город: "
-
-            text="Настраиваю рекламу и путь клиентки для салонов, клиник косметологии, спа и парикмахерских: от объявления до записи. Если хотите разобрать, как ваш салон проходит декабрь и что сделать, чтобы январь не провалился, напишите мне, проконсультирую."
-
+          <H2 id="dekabr-v-cifrah">Сколько салон зарабатывает в декабре</H2>
+          <P>
+            Phorest посчитал выручку 6 000 с лишним салонов за 2019 год. Декабрь оказался самым денежным месяцем: средний месяц
+            даёт салону 8,3% годовой выручки, декабрь больше 10%.
+          </P>
+          <P>Сильнее всего в декабре растут не услуги, а то, что дарят:</P>
+          <Bars
+            items={[
+              { label: 'Подарочные сертификаты', value: 508, accent: true, note: '+508%' },
+              { label: 'Розница (косметика на продажу)', value: 107, note: '+107%' },
+              { label: 'Услуги', value: 13, note: '+13%' },
+              { label: 'Число клиенток', value: 9, note: '+9%' },
+            ]}
+            caption="Насколько декабрь больше обычного месяца. Данные Phorest, 6 000+ салонов, 2019"
+          />
+          <P>Во Франции похожая картина по записям. Planity сравнил декабрь 2024 года с ноябрём:</P>
+          <Table
+            head={['Услуга', 'Декабрь к ноябрю']}
+            rows={[
+              ['Укладки', '+28%'],
+              ['Окрашивание', '+27%'],
+            ]}
+            caption="Рост записей в салонах Франции, декабрь 2024 к ноябрю 2024. Данные Planity"
+          />
+          <P>И ещё одна цифра от Planity, которая важна для последнего дня года:</P>
+          <Figure
+            gif
+            src="/img/blog/31-dekabrya/20-procentov.gif"
+            alt="20% записей на 31 декабря появляются за последние сутки"
+            caption="Пятая часть записей на 31-е появляется в последний момент. Свободное окно в этот день заполняется, если клиентка о нём узнает"
           />
 
-          <section className="mt-10">
-            <div className="grid gap-4 md:grid-cols-2">
-              {cases.map((c) => (
-                <Link
-                  key={c.href}
-                  href={c.href}
-                  className="group flex flex-col rounded-[24px] border border-[#f6dcc5] bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <div className="text-xs font-bold uppercase tracking-widest text-gray-500">{c.place}</div>
-                  <div className="mt-3 text-3xl font-black text-[#c97d45]">{c.big}</div>
-                  <div className="text-sm font-semibold text-gray-800">{c.unit}</div>
-                  <p className="mt-3 flex-1 text-sm leading-6 text-gray-600">{c.text}</p>
-                  <span className="mt-4 text-sm font-bold text-[#c97d45] group-hover:underline">Читать кейс →</span>
-                </Link>
-              ))}
-            </div>
-            <Link href="/cases" className="mt-5 inline-block text-sm font-bold text-[#c97d45] underline">
-              Все кейсы
-            </Link>
-          </section>
+          <H2 id="komu-rabotat">Кому работать 31 декабря</H2>
+          <P>
+            Для салонов в Израиле и США вопрос особенно острый: 31 декабря там обычный рабочий день, а клиентки всё равно празднуют
+            Новый год и хотят укладку и макияж к вечеру. Вот как декабрь выглядит по нишам, по словам самих мастеров:
+          </P>
+          <Table
+            head={['Ниша', 'Когда деньги', '31 декабря']}
+            rows={[
+              ['Парикмахерская', 'Окрашивание и стрижки за 1–2 недели до праздника, укладки 29–31-го', 'Работать: спрашивают укладки'],
+              ['Визажист', 'Корпоративы, затем вечер 31-го', 'Работать: от 2–3 до 5 клиенток'],
+              ['Клиника косметологии', 'Первые три недели декабря, с 25-го затишье', 'Не обязательно, многие закрыты с 30 декабря по 4 января'],
+              ['Массаж и спа', 'Сертификаты с 20 декабря', 'Продавать сертификаты, их покупают и в последний день'],
+            ]}
+            caption="Сводка по обсуждениям мастеров и владельцев салонов в соцсетях"
+          />
+          <Quote who="Парикмахер">«31-го спрашивают укладки»</Quote>
+          <P>
+            Визажисты работают 31-го кто до 13:00, кто до 20–22 часов. Больше 4–5 клиенток подряд, по их словам, уже в ущерб
+            качеству. Клиентки хотят макияж ближе к выходу, «чем позднее, тем лучше», поэтому вечерние слоты разбирают первыми.
+          </P>
+          <Figure
+            src="/vecher-31-dekabrya-makiyazh-ukladka.jpg"
+            alt="Клиентка с вечерним макияжем и укладкой перед новогодним вечером у зеркала"
+            caption="Вечерние слоты 31 декабря у визажистов и парикмахеров заканчиваются раньше остальных"
+            className="aspect-[3/2]"
+          />
+          <P>У клиники косметологии всё наоборот:</P>
+          <Quote who="Косметолог">«В последнюю неделю декабря в ботоксе особой нужды нет»</Quote>
+          <P>
+            Мастер перманентного макияжа пишет, что к 25 декабря у неё уже затишье. Для клиники деньги в первых трёх неделях
+            декабря, а не 31-го.
+          </P>
 
+          <H2 id="nacenka">Праздничная наценка: где граница</H2>
+          <P>В обсуждениях мастера разделились на три лагеря. Первые считают, что праздничный день стоит дороже, и точка:</P>
+          <Quote who="Визажист">«Да хоть на 200%. Нас никто не спрашивает, когда поднимают цены на бензин»</Quote>
+          <P>
+            Парикмахер в том же обсуждении напоминает, что работу в праздник наёмным сотрудникам и так оплачивают минимум вдвое.
+            Мастера правы, что этот день стоит дороже. Вопрос в том, кто за него платит.
+          </P>
+          <P>
+            Вторые выходят 31-го по обычному прайсу и с полной записью. Их аргумент: клиентка запомнит наценку и в январе выберет
+            другой салон.
+          </P>
+          <P>
+            Третьи держат обычные цены в рабочие часы и берут доплату только за раннее утро, поздний вечер или срочную запись в тот же
+            день. Этот компромисс в обсуждениях поддерживают чаще всего. Мастер, которая подняла цены на 50%, получила возмущение, а
+            не выручку. Для салона с постоянными клиентками это больший риск, чем разовые +50% за один день.
+          </P>
 
-          <RelatedLinks articleHref="/blog/rabotat-li-salonu-krasoty-31-dekabrya" />
-        </div>
+          <H2 id="plan">Что сделать в салоне: план на последние две недели декабря</H2>
+          <Steps items={plan} />
+          <P>
+            Если салон отвечает на сообщения вручную, в последнюю неделю декабря часть заявок теряется просто потому, что
+            администратор занят. Здесь помогает ИИ-сотрудник, который отвечает клиенткам в мессенджере круглосуточно, показывает
+            свободные окна на 29–31 декабря и записывает в лист ожидания.
+          </P>
+          <P>
+            Декабрьские клиентки стоят того, чтобы их удержать. Салон красоты в Чикаго за 2,5 месяца рекламы получил:
+          </P>
+          <NumberLine value="160">
+            новых клиентов из 794 обращений. Клиент обошёлся примерно в $45 при среднем чеке около $150, а одна клиентка приносит $300–600 и больше.{' '}
+            <Link href="/cases/keis-salon-krasoty-illinois-794-obrashcheniya-160-klientov" className={L}>Кейс салона в Чикаго</Link>
+          </NumberLine>
+          <NumberLine value="$17 920">
+            выручки только с первых визитов получил спа-салон в Калифорнии, 256 клиентов. Часть осталась на процедуры с чеком до $250.{' '}
+            <Link href="/cases/spa-salon-california-256-clients" className={L}>Кейс спа-салона</Link>
+          </NumberLine>
+          <P>
+            Если клиентки, которые пришли в декабре, потом не возвращаются, прочитайте,{' '}
+            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>почему клиенты перестали ходить в салон</Link> и как их
+            вернуть. А как салон массажа в Израиле заполнял запись через рекламу и WhatsApp, видно в кейсе{' '}
+            <Link href="/cases/massazh-israel-740-zayavok" className={L}>«740 заявок для массажа в Израиле»</Link>.
+          </P>
 
-        <div className="h-16" />
+          <H2 id="chek-list">Короткий чек-лист на 1 декабря</H2>
+          <P>Отмечайте, что уже сделано.</P>
+          <Checks items={checklist} />
+
+          <H2 id="faq">Частые вопросы о работе салона в новогодние праздники</H2>
+          <Faq items={faq} />
+
+          <EndCta
+            title={TITLE}
+            about="Если хотите разобрать, как ваш салон проходит декабрь и что сделать, чтобы январь не провалился, напишите мне."
+          />
+
+          <div className="text-[16px] leading-6">
+            <RelatedLinks articleHref={`/blog/${SLUG}`} />
+          </div>
+        </Column>
       </main>
     </div>
   );
