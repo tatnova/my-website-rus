@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import AuthorBox from '@/components/AuthorBox';
+import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import MidCta from '@/components/MidCta';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -277,6 +279,11 @@ export default function BlogArticle() {
             </div>
           </aside>
         </div>
+        {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
+        <section className="mx-auto max-w-5xl px-6 pb-20">
+          <AuthorBox message="Здравствуйте! Прочитала статью «Почему реклама не даёт результата». Моя ниша и город: " />
+          <RelatedLinks cases={similarCases()} articleHref="/blog/pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit" />
+        </section>
       </main>
 
       
