@@ -3,6 +3,7 @@ import Link from 'next/link';
 import RelatedLinks from '@/components/RelatedLinks';
 import { Bars, Checks, Column, EndCta, Faq, Figure, H2, Header, NumberLine, P, Quote, Steps, Table } from '@/components/editorial/Editorial';
 import { SITE_URL } from '@/lib/site';
+import ArticleMonetization from '@/components/ArticleMonetization';
 
 const SLUG = 'rabotat-li-salonu-krasoty-31-dekabrya';
 const HERO = '/rabotat-li-salonu-krasoty-31-dekabrya.jpg';
@@ -277,6 +278,7 @@ export default function ArticlePage() {
           />
 
           <div className="text-[16px] leading-6">
+            <ArticleMonetization slug="rabotat-li-salonu-krasoty-31-dekabrya" />
             <RelatedLinks articleHref={`/blog/${SLUG}`} />
           </div>
         </Column>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CaseMonetization from '@/components/CaseMonetization';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import { BRAND, Column, EndCta, Figure } from '@/components/editorial/Editorial';
 import { CASE_METRICS, getCase, getNiche, getSettings, nicheName, type Case, type CaseMeta, type Lang, type Niche } from '@/lib/content';
@@ -154,7 +155,7 @@ export default function CaseArticle({ c, lang }: { c: Case; lang: Lang }) {
                 message={waText}
                 about="Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров. Смотрю не на заявки, а на то, сколько людей дошло до кресла. Похожая задача? Напишите нишу и город, и я скажу, с чего начать именно вам."
               />
-              {/* CaseMonetization: место под партнёрский баннер и AdSense (ветка про партнёрские ссылки) */}
+              <CaseMonetization niches={c.niches} />
               {!/Похожие кейсы/.test(c.html) && (
                 <div className="text-[16px] leading-6">
                   <RelatedLinks cases={similarCases(c)} />

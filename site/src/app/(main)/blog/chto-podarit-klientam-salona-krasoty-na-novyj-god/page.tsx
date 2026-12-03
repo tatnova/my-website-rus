@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import ArticleMonetization from '@/components/ArticleMonetization';
 import RelatedLinks from '@/components/RelatedLinks';
 import { Bars, Checks, Column, EndCta, Faq, Figure, H2, Header, NumberLine, P, Quote, Steps, Table } from '@/components/editorial/Editorial';
 import { SITE_URL } from '@/lib/site';
@@ -254,6 +255,7 @@ export default function ArticlePage() {
           />
 
           <div className="text-[16px] leading-6">
+            <ArticleMonetization slug={SLUG} />
             <RelatedLinks articleHref={`/blog/${SLUG}`} />
           </div>
         </Column>

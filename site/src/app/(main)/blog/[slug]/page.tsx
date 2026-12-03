@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ArticleMonetization from '@/components/ArticleMonetization';
 import RelatedLinks from '@/components/RelatedLinks';
 import { notFound } from 'next/navigation';
 import { Column, EndCta, Figure, Header } from '@/components/editorial/Editorial';
@@ -72,6 +73,7 @@ export default async function MarkdownArticlePage({ params }: Props) {
             about="Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров в Израиле, США и Канаде. Напишите нишу и город, и я скажу, с чего начать."
           />
           <div className="text-[16px] leading-6">
+            <ArticleMonetization slug={a.slug} />
             <RelatedLinks articleHref={`/blog/${a.slug}`} />
           </div>
         </Column>
