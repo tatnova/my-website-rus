@@ -5,6 +5,7 @@ import { TrackingBanner, TrackingHead } from "@/components/Tracking";
 import { SITE_URL } from "@/lib/site";
 import { geistSans } from "@/lib/fonts";
 import "../globals.css";
+import { ADSENSE } from "@/lib/partners";
 
 
 const SITE_NAME = "Татьяна Ричманн";
@@ -26,6 +27,8 @@ export const metadata: Metadata = {
     template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
+  // Подтверждение сайта в Google AdSense (номер издателя). Сам скрипт рекламы этот тег не загружает.
+  other: { "google-adsense-account": ADSENSE.client },
   openGraph: {
     type: "website",
     locale: "ru_RU",

@@ -114,7 +114,7 @@ export function articlePartner(slug: string): Partner | undefined {
 
 export const ADSENSE = {
   // Номер издателя вида 'ca-pub-1234567890123456'.
-  client: '',
+  client: 'ca-pub-3988390275881524',
   // Номер блока внизу кейса.
   caseSlot: '',
   // Номер блока внизу статьи.
