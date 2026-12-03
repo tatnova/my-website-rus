@@ -53,6 +53,12 @@ const TEXT = {
   },
 };
 
+// Обложка уже стоит в тексте кейса: либо оригиналом, либо WebP-копией (её имя строится как в optimize-images).
+function coverInText(c: { cover: string; html: string }) {
+  const webp = '/img/' + c.cover.replace(/^\//, '').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]+/g, '-') + '-';
+  return c.html.includes(c.cover) || c.html.includes(webp);
+}
+
 export default function CaseArticle({ c, lang }: { c: Case; lang: Lang }) {
   const t = TEXT[lang];
   const s = getSettings();
@@ -107,7 +113,7 @@ export default function CaseArticle({ c, lang }: { c: Case; lang: Lang }) {
           </header>
 
           {/* Обложка: фото ниши или обезличенное фото работы */}
-          {c.cover && !c.html.includes(c.cover) && !c.html.includes('hero-ph') && (
+          {c.cover && !coverInText(c) && !c.html.includes('hero-ph') && (
             <Figure wide priority src={c.cover} alt={c.cover_alt || c.card_title || c.title} className="aspect-[2/1]" caption={c.cover_alt || undefined} />
           )}
 
