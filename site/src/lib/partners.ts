@@ -7,7 +7,7 @@
 // блоков в caseSlot и articleSlot. Пока client пустой, на сайте нет ни кода, ни места под рекламу.
 // После этого добавьте файл public/ads.txt со строкой из кабинета AdSense.
 
-export type PartnerId = 'highlevel' | 'manychat' | 'n8n' | 'make' | 'elevenlabs' | 'canva' | 'altegio';
+export type PartnerId = 'highlevel' | 'manychat' | 'n8n' | 'make' | 'elevenlabs' | 'canva' | 'altegio' | 'freepik';
 
 export type Partner = {
   id: PartnerId;
@@ -75,6 +75,14 @@ export const PARTNERS: Record<PartnerId, Partner> = {
     text: 'Запись 24/7, напоминания о визите и база клиенток, чтобы меньше людей забывали прийти.',
     button: 'Посмотреть Altegio',
   },
+  freepik: {
+    id: 'freepik',
+    name: 'Freepik',
+    url: 'https://referral.magnific.com/mzbaeilh',
+    title: 'Фото и видео для рекламы салона',
+    text: 'Freepik, теперь Magnific: стоковые фото, видео и ИИ-генерация для креативов, когда своих снимков мало. По ссылке скидка 20% на тарифы Premium и Plus.',
+    button: 'Посмотреть Freepik',
+  },
 };
 
 // Какой сервис показывать в кейсе, по нише кейса (первый, у которого уже есть ссылка).
@@ -82,23 +90,24 @@ export const NICHE_PARTNERS: Record<string, PartnerId[]> = {
   massage: ['manychat', 'highlevel', 'altegio'],
   cosmetology: ['highlevel', 'manychat', 'altegio'],
   medspa: ['highlevel', 'manychat', 'n8n'],
-  nails: ['altegio', 'manychat', 'canva'],
+  nails: ['altegio', 'manychat', 'canva', 'freepik'],
   hair: ['altegio', 'highlevel', 'manychat'],
-  fitness: ['manychat', 'highlevel', 'canva'],
+  fitness: ['manychat', 'highlevel', 'canva', 'freepik'],
 };
 
 // Какой сервис показывать в конце статьи блога (адрес статьи без /blog/).
 export const ARTICLE_PARTNERS: Record<string, PartnerId[]> = {
   'kuda-propali-klienty-salon-krasoty': ['manychat', 'altegio'],
-  'kak-zapolnit-zapis': ['highlevel', 'canva'],
-  'pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit': ['manychat', 'canva'],
-  'oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov': ['manychat', 'canva'],
-  'chto-podarit-klientam-salona-krasoty-na-novyj-god': ['canva'],
+  'kak-zapolnit-zapis': ['highlevel', 'canva', 'freepik'],
+  'pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit': ['manychat', 'canva', 'freepik'],
+  'oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov': ['manychat', 'canva', 'freepik'],
+  'chto-podarit-klientam-salona-krasoty-na-novyj-god': ['canva', 'freepik'],
   'rabotat-li-salonu-krasoty-31-dekabrya': ['altegio', 'manychat'],
-  'checklist-dlya-reklamy': ['canva'],
+  'checklist-dlya-reklamy': ['canva', 'freepik'],
 };
 
-export const DEFAULT_PARTNERS: PartnerId[] = ['highlevel', 'manychat', 'n8n', 'make'];
+// Freepik стоит последним: он показывается, пока у более подходящих сервисов нет ссылки.
+export const DEFAULT_PARTNERS: PartnerId[] = ['highlevel', 'manychat', 'n8n', 'make', 'freepik'];
 
 export function pickPartner(ids: PartnerId[]): Partner | undefined {
   return [...ids, ...DEFAULT_PARTNERS].map((id) => PARTNERS[id]).find((p) => p.url);
