@@ -2,6 +2,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import AuthorBox from '@/components/AuthorBox';
+import RelatedLinks from '@/components/RelatedLinks';
 import { Checklist, MarkupPoll, NicheCalendar } from '@/components/Dec31Widgets';
 import { SITE_URL } from '@/lib/site';
 
@@ -436,25 +438,13 @@ export default function ArticlePage() {
             </div>
           </Section>
 
-          <section className="mt-16 overflow-hidden rounded-[32px] border border-[#f6dcc5] bg-[#fff8f1]">
-            <div className="grid md:grid-cols-[220px_1fr]">
-              <ResponsiveImage
-                src="/tatyana-richmann-portret-chernyj.jpg"
-                alt="Татьяна Ричманн, реклама для салонов красоты, клиник и спа"
-                sizes="(min-width: 768px) 220px, 100vw"
-                className="h-64 w-full object-cover object-top md:h-full"
-              />
-              <div className="p-6 md:p-8">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#c97d45]">Обо мне</div>
-                <h2 className="mt-2 text-2xl font-black">Татьяна Ричманн</h2>
-                <p className="mt-3 text-[16px] leading-7 text-gray-700">
-                  Настраиваю рекламу и путь клиентки для салонов, клиник косметологии, спа и парикмахерских: от объявления до записи.
-                  Если хотите разобрать, как ваш салон проходит декабрь и что сделать, чтобы январь не провалился, напишите мне,
-                  проконсультирую.
-                </p>
-              </div>
-            </div>
-          </section>
+          <AuthorBox
+
+            message="Здравствуйте! Прочитала статью «Работать ли салону красоты 31 декабря и поднимать ли цены». Моя ниша и город: "
+
+            text="Настраиваю рекламу и путь клиентки для салонов, клиник косметологии, спа и парикмахерских: от объявления до записи. Если хотите разобрать, как ваш салон проходит декабрь и что сделать, чтобы январь не провалился, напишите мне, проконсультирую."
+
+          />
 
           <section className="mt-10">
             <div className="grid gap-4 md:grid-cols-2">
@@ -476,6 +466,9 @@ export default function ArticlePage() {
               Все кейсы
             </Link>
           </section>
+
+
+          <RelatedLinks articleHref="/blog/rabotat-li-salonu-krasoty-31-dekabrya" />
         </div>
 
         <div className="h-16" />

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import AuthorBox from '@/components/AuthorBox';
+import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import MidCta, { splitInMiddle } from '@/components/MidCta';
@@ -54,6 +56,9 @@ export default async function MarkdownArticlePage({ params }: Props) {
         />
 
         {bottom && <div className="case-body text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: bottom }} />}
+
+        <AuthorBox message={`Здравствуйте! Прочитала статью «${a.title}». Моя ниша и город: `} />
+        <RelatedLinks cases={similarCases()} articleHref={`/blog/${a.slug}`} />
       </article>
     </main>
   );

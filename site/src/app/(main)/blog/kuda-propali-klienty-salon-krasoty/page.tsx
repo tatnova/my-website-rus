@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import MidCta from '@/components/MidCta';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import AuthorBox from '@/components/AuthorBox';
+import RelatedLinks from '@/components/RelatedLinks';
 import { SITE_URL } from '@/lib/site';
 
 const SLUG = 'kuda-propali-klienty-salon-krasoty';
@@ -552,27 +554,10 @@ export default function ArticlePage() {
           </Section>
 
           {/* Автор и кейсы */}
-          <section className="mt-16 overflow-hidden rounded-[32px] border border-[#f6dcc5] bg-[#fff8f1]">
-            <div className="grid md:grid-cols-[220px_1fr]">
-              <ResponsiveImage
-                src="/tatyana-richmann-portret-chernyj.jpg"
-                alt="Татьяна Ричманн, реклама и ИИ-сотрудники для салонов красоты"
-                sizes="(min-width: 768px) 220px, 100vw"
-                className="h-64 w-full object-cover object-top md:h-full"
-              />
-              <div className="p-6 md:p-8">
-                <div className="text-xs font-bold uppercase tracking-widest text-[#c97d45]">Автор</div>
-                <h2 className="mt-2 text-2xl font-black">Татьяна Ричманн</h2>
-                <p className="mt-3 text-[16px] leading-7 text-gray-700">
-                  Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров в США, Канаде, Европе и Израиле.
-                  Смотрю не на заявки, а на то, сколько людей дошло до кресла.
-                </p>
-                <Link href="/razbor" className="mt-5 inline-flex rounded-full bg-black px-6 py-3 text-sm font-bold text-white">
-                  Бесплатный разбор вашего салона →
-                </Link>
-              </div>
-            </div>
-          </section>
+          <AuthorBox
+            message="Здравствуйте! Прочитала статью «Почему клиенты перестали ходить в салон красоты». Моя ниша и город: "
+            text="Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров в США, Канаде, Европе и Израиле. Смотрю не на заявки, а на то, сколько людей дошло до кресла."
+          />
 
           <section className="mt-12">
             <h2 className="text-2xl font-black md:text-3xl">Как это выглядит в цифрах: кейсы</h2>
@@ -595,6 +580,8 @@ export default function ArticlePage() {
               Все кейсы
             </Link>
           </section>
+
+          <RelatedLinks articleHref="/blog/kuda-propali-klienty-salon-krasoty" />
         </div>
 
         <div className="h-16" />
