@@ -7,7 +7,6 @@ import { CONSENT_CHANGE_EVENT } from '@/lib/consent-script';
 declare global {
   interface Window {
     adsbygoogle?: unknown[];
-    adsConsent?: { get: () => { analytics: boolean; marketing: boolean } };
   }
 }
 
