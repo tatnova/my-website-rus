@@ -110,12 +110,13 @@ export function Figure({
   );
 }
 
-/** Простая таблица: тонкие серые линии, без заливок. */
+/** Простая таблица: тонкие серые линии, без заливок. Если колонок больше двух, на телефоне строки идут списком. */
 export function Table({ head, rows, caption }: { head: string[]; rows: React.ReactNode[][]; caption?: React.ReactNode }) {
+  const stack = head.length > 2;
   return (
-    <figure className="my-10 overflow-x-auto">
+    <figure className="my-10">
       <table className="w-full border-collapse text-left text-[16px] leading-6">
-        <thead>
+        <thead className={stack ? 'hidden md:table-header-group' : ''}>
           <tr className="border-b border-gray-400">
             {head.map((h) => (
               <th key={h} className="py-2 pr-4 align-bottom font-semibold text-gray-900">
@@ -126,9 +127,13 @@ export function Table({ head, rows, caption }: { head: string[]; rows: React.Rea
         </thead>
         <tbody>
           {rows.map((r, i) => (
-            <tr key={i} className="border-b border-gray-200">
+            <tr key={i} className={`border-b border-gray-200 ${stack ? 'block py-3 md:table-row md:py-0' : ''}`}>
               {r.map((c, j) => (
-                <td key={j} className="py-3 pr-4 align-top text-gray-700">
+                <td
+                  key={j}
+                  className={`align-top text-gray-700 ${stack ? `block py-0.5 md:table-cell md:py-3 md:pr-4 ${j === 0 ? 'font-semibold text-gray-900 md:font-normal md:text-gray-700' : ''}` : 'py-3 pr-4'}`}
+                >
+                  {stack && j > 0 && <span className="text-gray-500 md:hidden">{head[j]}: </span>}
                   {c}
                 </td>
               ))}
