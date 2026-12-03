@@ -15,7 +15,7 @@ niches:
 country: "Турция"
 city: "Стамбул"
 goal: "Клиенты для нового салона с первого дня"
-period: "3 месяца (февраль–апрель 2025)"
+period: "3 месяца"
 ad_budget: ""
 fee: ""
 total_spend: ""

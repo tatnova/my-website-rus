@@ -15,7 +15,7 @@ niches:
 country: "Грузия"
 city: "Тбилиси"
 goal: "Переписки на увеличение губ"
-period: "7 дней (30 октября – 6 ноября 2024)"
+period: "7 дней"
 ad_budget: "$139"
 fee: ""
 total_spend: ""

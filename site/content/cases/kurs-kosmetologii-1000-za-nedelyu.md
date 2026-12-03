@@ -15,7 +15,7 @@ niches:
 country: "Израиль"
 city: ""
 goal: "Продажа курса косметологических процедур"
-period: "1 неделя (16–21 августа 2022)"
+period: "1 неделя"
 ad_budget: ""
 fee: ""
 total_spend: ""

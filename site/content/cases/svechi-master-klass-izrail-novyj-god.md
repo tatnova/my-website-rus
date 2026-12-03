@@ -14,7 +14,7 @@ niches:
 country: "Израиль"
 city: "Бат-Ям"
 goal: "Запись на мастер-классы через WhatsApp"
-period: "2,5 недели (16 ноября – 3 декабря 2026)"
+period: "2,5 недели"
 ad_budget: "502 ₪"
 fee: ""
 total_spend: ""
