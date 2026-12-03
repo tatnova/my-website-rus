@@ -89,6 +89,17 @@
       1200
     ]
   },
+  "/klientka-zimoj-v-shapke-ukhod-za-volosami.jpg": {
+    "base": "/img/klientka-zimoj-v-shapke-ukhod-za-volosami",
+    "width": 1512,
+    "height": 804,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
   "/klienty-pishut-no-ne-zapisyvayutsya.jpg": {
     "base": "/img/klienty-pishut-no-ne-zapisyvayutsya",
     "width": 1568,
@@ -127,6 +138,17 @@
     "height": 267,
     "widths": [
       479
+    ]
+  },
+  "/mertvyj-yanvar-v-salone-krasoty.jpg": {
+    "base": "/img/mertvyj-yanvar-v-salone-krasoty",
+    "width": 1568,
+    "height": 784,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
     ]
   },
   "/napominanie-o-zapisi-klientu-shablony.jpg": {
