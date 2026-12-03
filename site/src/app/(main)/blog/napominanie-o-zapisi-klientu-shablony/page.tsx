@@ -1,29 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import RelatedLinks from '@/components/RelatedLinks';
+import { Checks, Column, EndCta, Faq, Figure, H2, Header, NumberLine, P, Quote, Steps, Table } from '@/components/editorial/Editorial';
+import { Template, type TemplateText } from '@/components/editorial/EditorialInteractive';
 import { SITE_URL } from '@/lib/site';
-import {
-  A_LINK,
-  AboutMe,
-  CaseCards,
-  DataTable,
-  FaqList,
-  Hero,
-  JsonLd,
-  KeyTakeaway,
-  P,
-  Section,
-  Sources,
-  StatGrid,
-  Toc,
-  VersusBars,
-  VoiceBubble,
-  articleJsonLd,
-  faqJsonLd,
-  type CaseCard,
-  type Faq,
-  type Voice,
-} from '@/components/article/Kit';
-import { Checklist, CopyTemplate, type Template } from '@/components/article/Interactive';
 
 const SLUG = 'napominanie-o-zapisi-klientu-shablony';
 const HERO = '/napominanie-o-zapisi-klientu-shablony.jpg';
@@ -48,45 +28,7 @@ export const metadata: Metadata = {
   },
 };
 
-const AV = '/img/blog/napominanie';
-
-const voices: Voice[] = [
-  {
-    avatar: `${AV}/administrator-natalia.webp`,
-    name: 'Бывший администратор клиники Наталия',
-    alt: 'Администратор клиники о том, нужно ли напоминать клиенту о записи',
-    quote: 'Вы сами записались, ответственность какая то должна быть??',
-  },
-  {
-    avatar: `${AV}/klientka-yulia.webp`,
-    name: 'Клиентка Юлия',
-    alt: 'Клиентка о напоминании о записи как преимуществе салона',
-    quote:
-      'Не обязаны. НО, это приятный и удобный момент, который может стать вашим преимуществом при выборе между вами и конкурентом.',
-  },
-  {
-    avatar: `${AV}/massazhist-kirill.webp`,
-    name: 'Массажист Кирилл',
-    alt: 'Массажист о том, зачем он уточняет запись у клиента',
-    quote: 'Я пишу чтобы уточнить все ли в силе. Т к мне самому надо знать, не потрачу ли я время в ожидании.',
-  },
-  {
-    avatar: `${AV}/sotrudnica-salona-anna.webp`,
-    name: 'Сотрудница салона Анна',
-    alt: 'Сотрудница салона о том, что случилось с записью без напоминаний',
-    quote: 'И как только из-за жалоб на вечерний обзвон/рассылку прекратили напоминать, запись полетела в тартарары.',
-  },
-  {
-    avatar: `${AV}/klientka.webp`,
-    name: 'Клиентка',
-    alt: 'Клиентка об автоматических напоминаниях в SMS и WhatsApp',
-    quote: 'Автоматизация смс/ватсап копейки стоит и будет вам счастье',
-    conclusion:
-      'Напоминание нужно не только клиентке, но и вам: это подтверждение, что окно занято. Раздражают звонки и много сообщений подряд, а одно короткое сообщение с ответом цифрой устраивает почти всех.',
-  },
-];
-
-const templates: Template[] = [
+const templates: TemplateText[] = [
   {
     n: 1,
     title: 'Подтверждение сразу после записи',
@@ -125,15 +67,24 @@ const templates: Template[] = [
   },
 ];
 
-const checklist = [
-  'Включить подтверждение сразу после записи.',
-  'Включить сообщение накануне с ответом 1 или 2.',
-  'Для долгих процедур добавить напоминание за 2–3 дня.',
-  'Для новых клиенток добавить «как нас найти».',
-  'Раз в неделю смотреть, кто не ответил и не пришёл.',
+const appChecks: [string, string][] = [
+  ['Автоматические SMS и email.', 'И можно ли менять их текст.'],
+  ['Подтверждение ответом клиента,', 'а не только рассылка.'],
+  ['Онлайн-запись 24/7', 'со своей страницы или из Instagram.'],
+  ['Депозит или привязка карты.', 'Про это отдельная статья ниже.'],
+  ['Лист ожидания,', 'чтобы занять освободившееся окно.'],
+  ['Стоимость SMS:', 'в некоторых программах они оплачиваются отдельно.'],
 ];
 
-const faq: Faq[] = [
+const checklist = [
+  'Включить подтверждение сразу после записи',
+  'Включить сообщение накануне с ответом 1 или 2',
+  'Для долгих процедур добавить напоминание за 2–3 дня',
+  'Для новых клиенток добавить «как нас найти»',
+  'Раз в неделю смотреть, кто не ответил и не пришёл',
+];
+
+const faq = [
   {
     q: 'За сколько напоминать клиенту о записи?',
     a: 'Накануне вечером. Для долгих и дорогих процедур ещё и за 2–3 дня.',
@@ -152,185 +103,169 @@ const faq: Faq[] = [
   },
 ];
 
-const cases: CaseCard[] = [
-  {
-    href: '/cases/massazh-izrail-1949-perepisok-whatsapp',
-    place: 'Массаж, Израиль',
-    big: '1 949',
-    unit: 'обращений в WhatsApp за 3,5 месяца',
-    text: 'Клиентки сами пишут в мессенджер. Дальше важно быстро ответить и подтвердить запись там же.',
-  },
-  {
-    href: '/cases/spa-salon-california-256-clients',
-    place: 'Спа-салон, Калифорния',
-    big: '256',
-    unit: 'клиентов',
-    text: '$17 920 выручки с первых визитов. Онлайн-запись и CRM без администратора.',
-  },
-];
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: TITLE,
+  description: DESCRIPTION,
+  image: [`${SITE_URL}${HERO}`],
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED,
+  inLanguage: 'ru',
+  mainEntityOfPage: `${SITE_URL}/blog/${SLUG}`,
+  author: { '@type': 'Person', name: 'Татьяна Ричманн', url: `${SITE_URL}/about` },
+  publisher: { '@type': 'Person', name: 'Татьяна Ричманн', url: SITE_URL },
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const L = 'text-[#a35f2c] underline decoration-1 underline-offset-2 hover:text-gray-900';
 
 export default function ArticlePage() {
   return (
-    <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-[#fff1e4] selection:text-[#e8a16b]">
-      <JsonLd data={articleJsonLd({ slug: SLUG, title: TITLE, description: DESCRIPTION, hero: HERO, published: PUBLISHED, modified: MODIFIED })} />
-      <JsonLd data={faqJsonLd(faq)} />
+    <div className="min-h-screen bg-white font-sans">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <main>
-        <Hero
-          image={HERO}
-          alt="Клиентка салона красоты читает напоминание о записи на телефоне"
-          label="Запись"
-          date={PUBLISHED}
-          dateLabel="3 декабря 2026"
-          title="Напоминание о записи клиенту"
-          subtitle="Шаблоны сообщений и приложения для салона красоты"
-          lead={
-            <p>
-              Когда напоминать, что написать, чтобы не раздражать, и что проверить в программе записи. 6 шаблонов для WhatsApp и SMS
-              на русском и английском.
-            </p>
-          }
-          stats={[
-            ['22%', 'отмен из-за того, что клиент просто забыл'],
-            ['72% → 4%', 'отмен без подтверждения и с ним'],
-            ['98%', 'открываемость SMS'],
-          ]}
-        />
-
-        <div className="mx-auto max-w-3xl px-6 py-12 md:py-16">
-          <KeyTakeaway>
-            <p>
-              Напоминать нужно, и лучше цепочкой из трёх сообщений: <strong>подтверждение сразу после записи, напоминание за 2–3 дня
-              для долгих процедур и сообщение накануне с ответом цифрой</strong>. Всё это можно не писать руками, а включить в
-              программе записи.
-            </p>
-          </KeyTakeaway>
-
-          <Toc
-            items={[
-              ['cifry', 'Почему без напоминаний окна пустеют'],
-              ['mneniya', 'Напоминать или нет'],
-              ['kogda', 'Когда отправлять'],
-              ['shablony', '6 шаблонов напоминания'],
-              ['prilozhenie', 'Приложение для записи: что проверить'],
-              ['chek-list', 'Чек-лист'],
-              ['faq', 'Частые вопросы'],
-            ]}
+      <main className="pb-20">
+        <Column>
+          <Header
+            kicker="Запись"
+            date={PUBLISHED}
+            dateLabel="3 декабря 2026"
+            title={TITLE}
+            lead="Когда напоминать, что написать, чтобы не раздражать, и что проверить в программе записи. И 6 готовых сообщений для WhatsApp и SMS на русском и английском."
           />
 
-          <Section id="cifry" title="Почему без напоминаний окна пустеют">
-            <StatGrid
-              items={[
-                ['22%', 'отмен происходят потому, что клиент просто забыл'],
-                ['62%', 'клиентов отменяют меньше чем за сутки'],
-                ['~98%', 'открываемость SMS'],
-              ]}
-              source="Fresha, 2025; Kitomba, 2026."
-            />
-            <VersusBars
-              title="Отмены первой повторной записи"
-              left={{ label: 'Без подтверждения', value: 72 }}
-              right={{ label: 'С подтверждением', value: 4 }}
-              source="Zenoti, 2026 Benchmark Report."
-            />
-            <p className={P}>
-              Если клиентка после первого визита записалась снова, но запись никто не подтвердил, большинство таких записей
-              отменяется. Одно сообщение меняет картину почти полностью.
-            </p>
-          </Section>
-
-          <Section id="mneniya" title="Напоминать или нет: спор, который не утихает">
-            <p className={P}>Один такой спор недавно собрал больше 11 тысяч просмотров и 70 ответов. Мнения разделились.</p>
-            {voices.map((v) => (
-              <VoiceBubble key={v.avatar} v={v} />
-            ))}
-          </Section>
-
-          <Section id="kogda" title="Когда отправлять напоминание о записи">
-            <DataTable
-              head={['Когда', 'Что', 'Для каких процедур']}
-              rows={[
-                ['Сразу после записи', 'подтверждение: дата, время, адрес, правила отмены', 'все'],
-                ['За 2–3 дня', 'напоминание и подготовка к процедуре', 'долгие, дорогие, с подготовкой'],
-                ['Накануне вечером', '«ответьте 1 или 2»', 'все'],
-                ['В день визита за 2–3 часа', 'адрес, парковка, вход', 'новые клиентки'],
-                ['Через срок повтора', '«пора обновить»', 'окрашивание, курсы, массаж'],
-              ]}
-            />
-          </Section>
-
-          <Section id="shablony" title="6 шаблонов напоминания о записи">
-            <p className={P}>В квадратных скобках то, что нужно заменить. У каждого текста есть английская версия.</p>
-            {templates.map((t) => (
-              <CopyTemplate key={t.n} t={t} />
-            ))}
-            <p className={P}>
-              Клиенткам, которые давно не приходили, подойдут тексты из статьи{' '}
-              <Link href="/blog/rassylka-klientam-salona-krasoty" className={A_LINK}>
-                «Рассылка клиентам салона красоты»
-              </Link>
-              .
-            </p>
-          </Section>
-
-          <Section id="prilozhenie" title="Приложение для записи клиентов: что проверить">
-            <p className={P}>
-              В США и Европе салоны чаще всего работают в Fresha, Vagaro, Booksy, Square Appointments и GlossGenius. Все они
-              отправляют напоминания автоматически. Перед выбором проверьте:
-            </p>
-            <ul className="mt-6 space-y-3">
-              {[
-                'автоматические SMS и email, и можно ли менять текст;',
-                'подтверждение ответом клиента, а не только рассылку;',
-                'онлайн-запись 24/7 со своей страницы или из Instagram;',
-                'депозит или привязку карты;',
-                'лист ожидания, чтобы занять освободившееся окно;',
-                'стоимость SMS: в некоторых программах они оплачиваются отдельно.',
-              ].map((t) => (
-                <li key={t} className="flex gap-3 text-[17px] leading-7 text-gray-700">
-                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e8a16b] text-xs font-black text-white">
-                    ✓
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <p className={P}>
-              Про предоплату и правила отмены в статье{' '}
-              <Link href="/blog/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata" className={A_LINK}>
-                «Клиенты записываются и не приходят»
-              </Link>
-              . Если клиентки чаще пишут в WhatsApp или Instagram, подтверждать записи там же может ИИ-сотрудник. Это один из
-              вариантов, когда переписки много.
-            </p>
-          </Section>
-
-          <Section id="chek-list" title="Чек-лист">
-            <p className={P}>Отмечайте, что уже сделано.</p>
-            <Checklist items={checklist} doneLabel="Напоминания настроены 🎉" />
-          </Section>
-
-          <Section id="faq" title="Частые вопросы о напоминаниях">
-            <FaqList items={faq} />
-          </Section>
-
-          <Sources
-            items={[
-              'Fresha: Cancellations cost study, опрос декабря 2025, Великобритания.',
-              'Zenoti: 2026 Benchmark Report; how to win back salon clients (27.07.2026).',
-              'Kitomba: How to use SMS marketing to bring clients back (02.06.2026).',
-            ]}
+          <Figure
+            wide
+            priority
+            src={HERO}
+            alt="Клиентка салона красоты читает напоминание о записи на телефоне"
+            caption="Одно короткое сообщение накануне с ответом цифрой устраивает почти всех клиенток"
+            className="aspect-[2/1]"
           />
 
-          <AboutMe>
-            Я настраиваю рекламу для бьюти-бизнеса: от объявления до продажи. Если хотите, чтобы новых записей было больше, напишите
-            мне, проконсультирую.
-          </AboutMe>
+          <P>В одном салоне клиентки пожаловались на вечерние звонки и рассылку. Салон их послушал и перестал напоминать. Сотрудница потом рассказывала, чем это закончилось:</P>
+          <Quote who="Сотрудница салона Анна">«И как только из-за жалоб на вечерний обзвон/рассылку прекратили напоминать, запись полетела в тартарары»</Quote>
+          <P>
+            Раздражали клиенток не сами напоминания, а звонки и несколько сообщений подряд. Ниже разбираю, как напоминать так, чтобы окна
+            не пустели и никто не жаловался.
+          </P>
 
-          <CaseCards cases={cases} />
-        </div>
+          <nav aria-label="Содержание" className="mt-10 border-y border-gray-200 py-5 text-[17px]">
+            <div className="text-[15px] text-gray-500">В статье</div>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 marker:text-gray-400">
+              <li><a href="#cifry" className={L}>Почему без напоминаний окна пустеют</a></li>
+              <li><a href="#mneniya" className={L}>Напоминать или нет</a></li>
+              <li><a href="#kogda" className={L}>Когда отправлять</a></li>
+              <li><a href="#shablony" className={L}>6 шаблонов напоминания</a></li>
+              <li><a href="#prilozhenie" className={L}>Приложение для записи: что проверить</a></li>
+              <li><a href="#chek-list" className={L}>Чек-лист</a></li>
+              <li><a href="#faq" className={L}>Частые вопросы</a></li>
+            </ol>
+          </nav>
 
-        <div className="h-16" />
+          <H2 id="cifry">Почему без напоминаний окна пустеют</H2>
+          <NumberLine value="22%">отмен происходят потому, что клиент просто забыл. Так ответили клиенты в опросе Fresha в декабре 2025 года.</NumberLine>
+          <NumberLine value="62%">клиентов отменяют запись меньше чем за сутки, когда окно уже не занять (Fresha).</NumberLine>
+          <P>
+            Zenoti посмотрел, что происходит с первой повторной записью. Если клиентка после первого визита записалась снова, но запись
+            никто не подтвердил, большинство таких записей отменяется:
+          </P>
+          <Figure
+            gif
+            src="/img/blog/napominanie/72-4-procenta.gif"
+            alt="С подтверждением отменяют 4% повторных записей, без подтверждения 72%"
+            caption="Доля отменённых первых повторных записей: 72% без подтверждения и 4% с ним. Zenoti, 2026 Benchmark Report"
+          />
+          <P>Напоминание можно отправить в SMS: их открывают около 98% получателей (Kitomba, 2026).</P>
+
+          <H2 id="mneniya">Напоминать или нет: спор, который не утихает</H2>
+          <P>Один такой спор в соцсетях недавно собрал больше 11 тысяч просмотров и 70 ответов. Мнения разделились.</P>
+          <Quote who="Бывший администратор клиники Наталия">«Вы сами записались, ответственность какая то должна быть??»</Quote>
+          <Quote who="Клиентка Юлия">
+            «Не обязаны. НО, это приятный и удобный момент, который может стать вашим преимуществом при выборе между вами и конкурентом.»
+          </Quote>
+          <Quote who="Массажист Кирилл">
+            «Я пишу чтобы уточнить все ли в силе. Т к мне самому надо знать, не потрачу ли я время в ожидании.»
+          </Quote>
+          <Quote who="Клиентка">«Автоматизация смс/ватсап копейки стоит и будет вам счастье»</Quote>
+          <P>
+            Напоминание нужно не только клиентке, но и вам: это подтверждение, что окно занято. Раздражают звонки и много сообщений
+            подряд, а одно короткое сообщение с ответом цифрой устраивает почти всех.
+          </P>
+
+          <H2 id="kogda">Когда отправлять напоминание о записи</H2>
+          <Table
+            head={['Когда', 'Что', 'Для каких процедур']}
+            rows={[
+              ['Сразу после записи', 'Подтверждение: дата, время, адрес, правила отмены', 'Все'],
+              ['За 2–3 дня', 'Напоминание и подготовка к процедуре', 'Долгие, дорогие, с подготовкой'],
+              ['Накануне вечером', '«Ответьте 1 или 2»', 'Все'],
+              ['В день визита за 2–3 часа', 'Адрес, парковка, вход', 'Новые клиентки'],
+              ['Через срок повтора', '«Пора обновить»', 'Окрашивание, курсы, массаж'],
+            ]}
+            caption="Цепочка из трёх сообщений закрывает почти все случаи: сразу после записи, за 2–3 дня для долгих процедур и накануне"
+          />
+
+          <H2 id="shablony">6 шаблонов напоминания о записи</H2>
+          <P>В квадратных скобках то, что нужно заменить. Под каждым текстом английская версия.</P>
+          {templates.map((t) => (
+            <Template key={t.n} t={t} />
+          ))}
+          <P>
+            Клиенткам, которые давно не приходили, подойдут тексты из статьи{' '}
+            <Link href="/blog/rassylka-klientam-salona-krasoty" className={L}>«Рассылка клиентам салона красоты»</Link>.
+          </P>
+
+          <H2 id="prilozhenie">Приложение для записи клиентов: что проверить</H2>
+          <P>
+            В США и Европе салоны чаще всего работают в Fresha, Vagaro, Booksy, Square Appointments и GlossGenius. Все они отправляют
+            напоминания автоматически. Перед выбором проверьте:
+          </P>
+          <Steps items={appChecks} />
+          <P>
+            Про предоплату и правила отмены в статье{' '}
+            <Link href="/blog/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata" className={L}>«Клиенты записываются и не приходят»</Link>.
+            Если клиентки чаще пишут в WhatsApp или Instagram, подтверждать записи там же может ИИ-сотрудник. Это один из вариантов,
+            когда переписки много.
+          </P>
+          <P>Клиентки и сами охотно пишут в мессенджер. Массажный кабинет в Израиле получил с рекламы:</P>
+          <NumberLine value="1 949">
+            обращений в WhatsApp за 3,5 месяца. Дальше важно быстро ответить и подтвердить запись там же.{' '}
+            <Link href="/cases/massazh-izrail-1949-perepisok-whatsapp" className={L}>Кейс массажного кабинета</Link>
+          </NumberLine>
+          <NumberLine value="256">
+            клиентов и $17 920 выручки с первых визитов у спа-салона в Калифорнии, с онлайн-записью и CRM без администратора.{' '}
+            <Link href="/cases/spa-salon-california-256-clients" className={L}>Кейс спа-салона</Link>
+          </NumberLine>
+
+          <H2 id="chek-list">Чек-лист</H2>
+          <P>Отмечайте, что уже сделано.</P>
+          <Checks items={checklist} />
+
+          <H2 id="faq">Частые вопросы о напоминаниях</H2>
+          <Faq items={faq} />
+
+          <p className="mt-10 text-[15px] leading-6 text-gray-500">
+            Источники: Fresha, Cancellations cost study, опрос декабря 2025, Великобритания. Zenoti, 2026 Benchmark Report. Kitomba,
+            How to use SMS marketing to bring clients back, 02.06.2026.
+          </p>
+
+          <EndCta
+            title={TITLE}
+            about="Я настраиваю рекламу для бьюти-бизнеса: от объявления до продажи. Если хотите, чтобы новых записей было больше, напишите мне, проконсультирую."
+          />
+
+          <div className="text-[16px] leading-6">
+            <RelatedLinks articleHref={`/blog/${SLUG}`} />
+          </div>
+        </Column>
       </main>
     </div>
   );

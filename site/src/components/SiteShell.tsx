@@ -30,6 +30,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
+  // В статьях блога своя кнопка WhatsApp в конце текста, поэтому в подвале её не повторяем.
+  const isArticle = /^\/blog\/[^/]+\/?$/.test(pathname ?? '');
+
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <SiteNav />
@@ -38,6 +41,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
 
       <footer className="border-t border-gray-100 bg-white px-5 py-10 text-center">
         <div className="mx-auto max-w-4xl">
+          {!isArticle && (
+          <>
           <h2 className="text-2xl font-black md:text-4xl">
             Готовы обсудить проект?
           </h2>
@@ -59,6 +64,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
               Telegram
             </a>
           </div>
+          </>
+          )}
 
           <div className="mt-6 flex flex-wrap justify-center gap-4 text-xs font-bold uppercase tracking-widest text-gray-400">
             {socialLinks.map((item) => (
