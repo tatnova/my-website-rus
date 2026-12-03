@@ -14,7 +14,7 @@ niches:
 country: "Израиль"
 city: "Кирьят-Бялик"
 goal: "Заполнение записи"
-period: "7 дней (1–8 сентября 2024)"
+period: "7 дней"
 ad_budget: "118,91 $"
 fee: ""
 total_spend: ""

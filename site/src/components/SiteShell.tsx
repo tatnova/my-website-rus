@@ -30,8 +30,8 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
     return <>{children}</>;
   }
 
-  // В статьях блога своя кнопка WhatsApp в конце текста, поэтому в подвале её не повторяем.
-  const isArticle = /^\/blog\/[^/]+\/?$/.test(pathname ?? '');
+  // В статьях блога и кейсах своя кнопка WhatsApp в конце текста, поэтому в подвале её не повторяем.
+  const isArticle = /^(\/en)?\/(blog|cases)\/[^/]+\/?$/.test(pathname ?? '');
 
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900">

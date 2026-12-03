@@ -92,3 +92,86 @@ body {
 .case-body .cs-gallery figcaption { padding: 0.5rem 0.75rem; font-size: 0.8rem; line-height: 1.35; color: #6b7280; }
 .case-body .cs-task { margin: 1.5rem 0; border-left: 4px solid #c97d45; border-radius: 0 1.5rem 1.5rem 0; background: #fff; padding: 1.25rem 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
 .case-body .cs-task > * + * { margin-top: 0.5rem; }
+
+/* Статьи из content/articles/ в журнальном стиле (как components/editorial). */
+.ed-body > * + * { margin-top: 1.25rem; }
+.ed-body h2 { margin-top: 4rem; font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
+.ed-body h3 { margin-top: 2.5rem; font-size: 22px; line-height: 1.35; font-weight: 700; }
+.ed-body h2 + *, .ed-body h3 + * { margin-top: 0.75rem; }
+.ed-body ul { list-style: disc; padding-left: 1.25rem; }
+.ed-body ol { list-style: decimal; padding-left: 1.25rem; }
+.ed-body li::marker { color: #9ca3af; }
+.ed-body li + li { margin-top: 0.5rem; }
+.ed-body a { color: #a35f2c; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.ed-body img { display: block; max-width: 100%; height: auto; }
+.ed-body figure { margin: 2.5rem 0; }
+.ed-body figcaption { margin-top: 0.75rem; font-size: 15px; line-height: 1.5rem; color: #6b7280; }
+.ed-body blockquote { margin: 2rem 0; border-left: 2px solid #d1d5db; padding-left: 1.25rem; font-style: italic; color: #1f2937; }
+.ed-body hr { border-color: #e5e7eb; }
+.ed-body table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 1.5rem; }
+.ed-body th { border-bottom: 1px solid #9ca3af; padding: 0.5rem 1rem 0.5rem 0; text-align: left; font-weight: 600; }
+.ed-body td { border-bottom: 1px solid #e5e7eb; padding: 0.75rem 1rem 0.75rem 0; vertical-align: top; color: #374151; }
+@media (min-width: 768px) { .ed-body h2 { font-size: 34px; } }
+.ed-body .logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 1rem; align-items: center; }
+.ed-body .logo-grid figure { margin: 0; }
+.ed-body .logo-grid img { max-height: 48px; width: auto; }
+
+/* Кейсы в журнальном стиле: те же блоки, что в старом шаблоне (cs-*), но без карточек, заливок и пузырей.
+   Обёртка кейса: .case-body.ed-body.ed-case (components/CaseArticle.tsx). */
+.ed-case img, .ed-case figure img { border-radius: 0; box-shadow: none; }
+.ed-case figcaption { text-align: left; }
+.ed-case .cs-label { letter-spacing: 0; text-transform: none; font-weight: 400; font-size: 15px; color: #6b7280; }
+.ed-case .cs-card { border-radius: 0; background: none; box-shadow: none; padding: 1rem 0 0; border-top: 1px solid #e5e7eb; }
+.ed-case .cs-card-title { color: #1a1a1a; font-weight: 700; }
+.ed-case .cs-funnel { border-radius: 0; background: none; box-shadow: none; padding: 0; }
+.ed-case .cs-bar, .ed-case .cs-bar-dark { border-radius: 0; background: none; color: #1a1a1a; padding: 0.35rem 0; border-bottom: 2px solid #e5e7eb; }
+.ed-case .cs-bar-dark { border-bottom-color: #c97d45; }
+.ed-case .cs-num { color: #c97d45; font-weight: 700; }
+.ed-case .cs-step { color: #6b7280; font-weight: 600; }
+.ed-case ol.cs-steps li { padding-left: 2.2rem; }
+.ed-case ol.cs-steps li::before { content: counter(cs) "."; width: auto; height: auto; border-radius: 0; background: none; color: #c97d45; font-weight: 600; font-size: inherit; line-height: inherit; top: 0; text-align: left; }
+.ed-case .cs-chat-col { border-radius: 0; background: none; padding: 0; }
+.ed-case .cs-msg, .ed-case .cs-in, .ed-case .cs-out { max-width: none; margin-left: 0; border-radius: 0; background: none; box-shadow: none; padding: 0 0 0 1rem; border-left: 2px solid #d1d5db; font-style: italic; }
+.ed-case .cs-wa { display: none; }
+.ed-case .cs-task { border-radius: 0; background: none; box-shadow: none; border-left: 2px solid #d1d5db; padding: 0 0 0 1.25rem; }
+.ed-case .cs-gallery figure { border-radius: 0; background: none; box-shadow: none; }
+.ed-case .cs-gallery figcaption { padding: 0.5rem 0 0; font-size: 14px; }
+.ed-case ol.cs-timeline { border-left: 1px solid #d1d5db; }
+.ed-case ol.cs-timeline li::before { width: 0.6rem; height: 0.6rem; left: -1.85rem; top: 0.55rem; border: 0; }
+.ed-case .cs-date { letter-spacing: 0; text-transform: none; font-weight: 600; font-size: 15px; color: #6b7280; }
+.ed-case table { background: none; border-radius: 0; }
+.ed-case th { background: none; font-weight: 600; border-bottom: 1px solid #9ca3af; }
+.ed-case th, .ed-case td { padding: 0.6rem 1rem 0.6rem 0; border-bottom-color: #e5e7eb; }
+
+/* Лонгриды .tr-case внутри кейса в журнальном стиле */
+.ed-case.case-body .tr-case { --accent: #c97d45; --accent-soft: transparent; --ink: #1a1a1a; }
+.ed-case.case-body .tr-case h2 { font-weight: 700; }
+.ed-case.case-body .tr-case h3 { font-weight: 700; }
+.ed-case.case-body .tr-case p, .ed-case.case-body .tr-case ul { margin-top: 1.25rem; }
+.ed-case.case-body .tr-case .ph { border-radius: 0; overflow: visible; background: none; }
+.ed-case.case-body .tr-case .hero-ph, .ed-case.case-body .tr-case .band { aspect-ratio: auto; }
+.ed-case.case-body .tr-case .hero-ph img { aspect-ratio: 16 / 9; height: auto; }
+.ed-case.case-body .tr-case .band img { aspect-ratio: 3 / 1; height: auto; }
+.ed-case.case-body .tr-case .gal .ph { height: auto; }
+.ed-case.case-body .tr-case .gal .ph img { height: 320px; }
+.ed-case.case-body .tr-case .ph .cap { position: static; display: block; margin-top: 0.75rem; padding: 0; border-radius: 0; background: none; color: #6b7280; font-size: 15px; line-height: 1.5; }
+.ed-case.case-body .tr-case .stats { border-top: 1px solid #e5e7eb; }
+.ed-case.case-body .tr-case .stat b { font-weight: 700; }
+.ed-case.case-body .tr-case .q { display: block; border-radius: 0; background: none; padding: 0 0 0 1.25rem; border-left: 2px solid #d1d5db; }
+.ed-case.case-body .tr-case .q .av { display: none; }
+.ed-case.case-body .tr-case .q blockquote { font-style: italic; font-weight: 400; font-size: 20px; line-height: 1.6; }
+.ed-case.case-body .tr-case .camp, .ed-case.case-body .tr-case .camp.main { border: 0; border-top: 1px solid #e5e7eb; border-radius: 0; padding: 1.25rem 0 0; background: none; }
+.ed-case.case-body .tr-case .camp.main { border-top: 2px solid #c97d45; }
+.ed-case.case-body .tr-case .camp li b { font-weight: 700; }
+.ed-case.case-body .tr-case .chart-card { border: 0; border-radius: 0; padding: 0; background: none; }
+.ed-case.case-body .tr-case .ba .box, .ed-case.case-body .tr-case .ba .box.after { border: 0; border-top: 1px solid #e5e7eb; border-radius: 0; padding: 1rem 0 0; background: none; color: inherit; }
+.ed-case.case-body .tr-case .ba .box.after { border-top: 2px solid #c97d45; }
+.ed-case.case-body .tr-case .ba .box.after b { color: #c97d45; }
+.ed-case.case-body .tr-case .ba b { font-weight: 700; }
+@media (max-width: 760px) { .ed-case.case-body .tr-case .gal .ph img { height: 240px; } .ed-case.case-body .tr-case .q { padding: 0 0 0 1.25rem; } }
+.ed-case.case-body .tr-case .col > h2 { margin-top: 4rem; }
+.ed-case.case-body .tr-case .col > h3 { margin-top: 2.5rem; }
+.ed-case.case-body .tr-case .col > h2 + *, .ed-case.case-body .tr-case .col > h3 + * { margin-top: 0.75rem; }
+.ed-case.case-body .tr-case .col > p, .ed-case.case-body .tr-case .col > ul { margin-top: 1.25rem; }
+.ed-case.case-body .tr-case .col > .q, .ed-case.case-body .tr-case .col > blockquote, .ed-case.case-body .tr-case .col > figure { margin-top: 2rem; margin-bottom: 2rem; }
+.ed-case.case-body .tr-case .wide { margin-top: 2.5rem; }

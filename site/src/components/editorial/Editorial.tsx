@@ -111,8 +111,18 @@ export function Figure({
 }
 
 /** Простая таблица: тонкие серые линии, без заливок. Если колонок больше двух, на телефоне строки идут списком. */
-export function Table({ head, rows, caption }: { head: string[]; rows: React.ReactNode[][]; caption?: React.ReactNode }) {
-  const stack = head.length > 2;
+export function Table({
+  head,
+  rows,
+  caption,
+  stack = head.length > 2,
+}: {
+  head: string[];
+  rows: React.ReactNode[][];
+  caption?: React.ReactNode;
+  /** Строки списком на телефоне. По умолчанию, если колонок больше двух; для коротких чисел ставьте false. */
+  stack?: boolean;
+}) {
   return (
     <figure className="my-10">
       <table className="w-full border-collapse text-left text-[16px] leading-6">
@@ -231,9 +241,9 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 /** Конец статьи: кто пишет и одна кнопка WhatsApp с готовым текстом по названию статьи. */
-export function EndCta({ title, about }: { title: string; about?: string }) {
+export function EndCta({ title, about, message }: { title: string; about?: string; /** Свой текст для WhatsApp, например для кейса */ message?: string }) {
   const s = getSettings();
-  const wa = `https://wa.me/${s.whatsapp_phone}?text=${encodeURIComponent(`Здравствуйте! Прочитала статью «${title}». Моя ниша и город: `)}`;
+  const wa = `https://wa.me/${s.whatsapp_phone}?text=${encodeURIComponent(message ?? `Здравствуйте! Прочитала статью «${title}». Моя ниша и город: `)}`;
   return (
     <section className="mt-16 border-t border-gray-200 pt-8">
       <div className="flex items-center gap-4">

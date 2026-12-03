@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
-import AuthorBox from '@/components/AuthorBox';
-import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
-import Link from 'next/link';
+import ArticleMonetization from '@/components/ArticleMonetization';
+import RelatedLinks from '@/components/RelatedLinks';
 import { notFound } from 'next/navigation';
-import MidCta, { splitInMiddle } from '@/components/MidCta';
+import { Column, EndCta, Figure, Header } from '@/components/editorial/Editorial';
 import { getArticle, getArticles } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
-import ArticleMonetization from '@/components/ArticleMonetization';
 
 // Статьи из content/articles/. Статьи, у которых есть своя папка в app/(main)/blog/, сюда не попадают.
+// Оформление: журнальный стиль, как в components/editorial (docs/stil-statej.md).
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -24,7 +23,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: a.seo_title },
     description: a.description,
     alternates: { canonical: `${SITE_URL}/blog/${a.slug}` },
-    openGraph: a.cover ? { images: [a.cover] } : undefined,
+    openGraph: {
+      type: 'article',
+      title: a.seo_title,
+      description: a.description,
+      ...(a.cover ? { images: [a.cover] } : {}),
+      ...(a.date ? { publishedTime: a.date } : {}),
+      authors: ['Татьяна Ричманн'],
+    },
   };
 }
 
@@ -33,35 +39,45 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'lo
 export default async function MarkdownArticlePage({ params }: Props) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
-  const [top, bottom] = splitInMiddle(a.html);
+  const date = a.updated || a.date;
+  const articleJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    ...(a.cover ? { image: [`${SITE_URL}${a.cover}`] } : {}),
+    ...(a.date ? { datePublished: a.date } : {}),
+    ...(date ? { dateModified: date } : {}),
+    inLanguage: 'ru',
+    mainEntityOfPage: `${SITE_URL}/blog/${a.slug}`,
+    author: { '@type': 'Person', name: 'Татьяна Ричманн', url: `${SITE_URL}/about` },
+    publisher: { '@type': 'Person', name: 'Татьяна Ричманн', url: SITE_URL },
+  };
 
   return (
-    <main className="bg-[#fff8f1] text-gray-900">
-      <article className="mx-auto max-w-3xl px-5 py-10 md:py-16">
-        <Link href="/blog" className="text-sm font-bold text-[#c97d45]">
-          ← Все статьи
-        </Link>
-
-        <p className="mt-8 text-xs font-black uppercase tracking-[0.25em] text-[#c97d45]">
-          {[a.category, a.date && dateFormat.format(new Date(a.date))].filter(Boolean).join(' · ')}
-        </p>
-
-        <h1 className="mt-4 text-3xl font-black leading-tight md:text-5xl">{a.title}</h1>
-
-        <div className="case-body mt-10 text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: top }} />
-
-        {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-        <MidCta
-          text="Хотите так же для своего бизнеса? Напишите нишу и город, и я скажу, с чего начать."
-          message={`Здравствуйте! Прочитала статью «${a.title}». Моя ниша и город: `}
-        />
-
-        {bottom && <div className="case-body text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: bottom }} />}
-
-        <AuthorBox message={`Здравствуйте! Прочитала статью «${a.title}». Моя ниша и город: `} />
-        <ArticleMonetization slug={a.slug} />
-        <RelatedLinks cases={similarCases()} articleHref={`/blog/${a.slug}`} />
-      </article>
-    </main>
+    <div className="min-h-screen bg-white font-sans">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <main className="pb-20">
+        <Column>
+          <Header
+            kicker={a.category || 'Статья'}
+            date={date || ''}
+            dateLabel={date ? dateFormat.format(new Date(date)) : ''}
+            title={a.title}
+            lead={a.description}
+          />
+          {a.cover && !a.html.includes(a.cover) && <Figure src={a.cover} alt={a.title} />}
+          <div className="ed-body mt-10" dangerouslySetInnerHTML={{ __html: a.html }} />
+          <EndCta
+            title={a.title}
+            about="Настраиваю рекламу и ИИ-сотрудников для салонов, клиник и мастеров в Израиле, США и Канаде. Напишите нишу и город, и я скажу, с чего начать."
+          />
+          <div className="text-[16px] leading-6">
+            <ArticleMonetization slug={a.slug} />
+            <RelatedLinks articleHref={`/blog/${a.slug}`} />
+          </div>
+        </Column>
+      </main>
+    </div>
   );
 }
