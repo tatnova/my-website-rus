@@ -111,8 +111,18 @@ export function Figure({
 }
 
 /** Простая таблица: тонкие серые линии, без заливок. Если колонок больше двух, на телефоне строки идут списком. */
-export function Table({ head, rows, caption }: { head: string[]; rows: React.ReactNode[][]; caption?: React.ReactNode }) {
-  const stack = head.length > 2;
+export function Table({
+  head,
+  rows,
+  caption,
+  stack = head.length > 2,
+}: {
+  head: string[];
+  rows: React.ReactNode[][];
+  caption?: React.ReactNode;
+  /** Строки списком на телефоне. По умолчанию, если колонок больше двух; для коротких чисел ставьте false. */
+  stack?: boolean;
+}) {
   return (
     <figure className="my-10">
       <table className="w-full border-collapse text-left text-[16px] leading-6">

@@ -200,6 +200,7 @@ export default function ArticlePage() {
           <Table
             head={['Активных клиенток', 'Подарок $5', 'Подарок $10', 'Подарок $15']}
             rows={costRows}
+            stack={false}
             caption="Простое умножение: число клиенток на цену подарка"
           />
           <P>
