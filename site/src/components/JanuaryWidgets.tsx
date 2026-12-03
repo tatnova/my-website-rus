@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 const BRAND = '#c97d45';
 const ILS = 3.65;
-const usd = (n: number) => (Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('en-US') : '—');
+const usd = (n: number) => (Number.isFinite(n) ? '$' + Math.round(n).toLocaleString('ru-RU') : '—');
 const ils = (n: number) => (Number.isFinite(n) ? `${Math.round(n * ILS).toLocaleString('ru-RU')} ₪` : '—');
 
 function Field({ label, value, suffix, onChange }: { label: string; value: number; suffix?: string; onChange: (v: number) => void }) {
