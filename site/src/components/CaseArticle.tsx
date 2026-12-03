@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import ResponsiveImage from '@/components/ResponsiveImage';
+import AuthorBox from '@/components/AuthorBox';
+import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import MidCta, { splitInMiddle } from '@/components/MidCta';
 import { CASE_METRICS, getCase, getNiche, getSettings, nicheName, type Case, type CaseMeta, type Lang, type Niche } from '@/lib/content';
 import { landingUrl, SITE_URL } from '@/lib/site';
@@ -154,6 +156,14 @@ export default function CaseArticle({ c, lang }: { c: Case; lang: Lang }) {
 
         <Gallery title={t.creatives} items={c.creatives} />
         <Gallery title={t.proof} items={c.proof} />
+
+        {/* Кто ведёт рекламу, как связаться, и перелинковка на похожие кейсы и статьи (только в русской версии) */}
+        {lang === 'ru' && (
+          <>
+            <AuthorBox message={t.waText(c.card_title || c.title)} />
+            {!/Похожие кейсы/.test(c.html) && <RelatedLinks cases={similarCases(c)} />}
+          </>
+        )}
 
         {landings.length > 0 && (
           <section className="mt-12 rounded-3xl bg-white p-6 shadow-sm">

@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import AuthorBox from '@/components/AuthorBox';
+import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import MidCta from '@/components/MidCta';
 
 import React from 'react';
@@ -266,6 +268,11 @@ export default function BlogArticle() {
             </div>
           </aside>
         </div>
+        {/* Кто ведёт рекламу, похожие кейсы и статьи по теме */}
+        <section className="mx-auto max-w-5xl px-6 pb-20">
+          <AuthorBox message="Здравствуйте! Прочитала статью «Ошибки в рекламе, из-за которых вы теряете клиентов». Моя ниша и город: " />
+          <RelatedLinks cases={similarCases()} articleHref="/blog/oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov" />
+        </section>
       </main>
 
     </div>
