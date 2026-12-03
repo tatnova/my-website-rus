@@ -106,12 +106,12 @@ export default function CaseArticle({ c, lang }: { c: Case; lang: Lang }) {
           </header>
 
           {/* Обложка: фото ниши или обезличенное фото работы */}
-          {c.cover && !c.html.includes(c.cover) && (
+          {c.cover && !c.html.includes(c.cover) && !c.html.includes('hero-ph') && (
             <Figure wide priority src={c.cover} alt={c.cover_alt || c.card_title || c.title} className="aspect-[2/1]" caption={c.cover_alt || undefined} />
           )}
 
           {/* Итог в цифрах: крупно, без карточек и заливок */}
-          {metrics.length > 0 && (
+          {metrics.some((m) => m.key !== 'period') && !c.html.includes('class="stats"') && (
             <section className="my-10 border-y border-gray-200 py-6">
               <h2 className="text-[15px] text-gray-500">{t.result}</h2>
               <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-4">

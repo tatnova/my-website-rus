@@ -169,3 +169,9 @@ body {
 .ed-case.case-body .tr-case .ba .box.after b { color: #c97d45; }
 .ed-case.case-body .tr-case .ba b { font-weight: 700; }
 @media (max-width: 760px) { .ed-case.case-body .tr-case .gal .ph img { height: 240px; } .ed-case.case-body .tr-case .q { padding: 0 0 0 1.25rem; } }
+.ed-case.case-body .tr-case .col > h2 { margin-top: 4rem; }
+.ed-case.case-body .tr-case .col > h3 { margin-top: 2.5rem; }
+.ed-case.case-body .tr-case .col > h2 + *, .ed-case.case-body .tr-case .col > h3 + * { margin-top: 0.75rem; }
+.ed-case.case-body .tr-case .col > p, .ed-case.case-body .tr-case .col > ul { margin-top: 1.25rem; }
+.ed-case.case-body .tr-case .col > .q, .ed-case.case-body .tr-case .col > blockquote, .ed-case.case-body .tr-case .col > figure { margin-top: 2rem; margin-bottom: 2rem; }
+.ed-case.case-body .tr-case .wide { margin-top: 2.5rem; }
