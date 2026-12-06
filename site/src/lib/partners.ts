@@ -24,10 +24,9 @@ export const PARTNERS: Record<PartnerId, Partner> = {
   manychat: {
     id: 'manychat',
     name: 'ManyChat',
-    // Программа одобрена; ссылка появится после принятия условий в кабинете PartnerStack.
-    url: '',
+    url: 'https://manychat.partnerlinks.io/ffkkxl8aunbb-ogcg6e',
     title: 'Автоответы в Instagram и Facebook',
-    text: 'Клиентка получает ответ сразу, даже ночью: цены, свободное время и ссылка на запись без ручной переписки.',
+    text: 'Клиентка получает ответ сразу, даже ночью: цены, свободное время и ссылка на запись без ручной переписки. По ссылке первый месяц ManyChat Pro бесплатно.',
     button: 'Посмотреть ManyChat',
   },
   freepik: {
