@@ -8,18 +8,20 @@ import { SITE_URL } from '@/lib/site';
 const SLUG = 'klienty-zapisyvayutsya-i-ne-prihodyat-predoplata';
 const HERO = '/klienty-zapisyvayutsya-i-ne-prihodyat-predoplata.jpg';
 const TITLE = 'Клиенты записываются и не приходят: брать ли предоплату в салоне красоты и как ввести её без потери клиенток';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Клиенты не приходят на запись: брать ли предоплату в салоне';
 const DESCRIPTION =
-  'Что делать, если клиент записался и не пришёл. С кого брать предоплату в салоне красоты, сколько, как написать правила отмены и 4 готовых сообщения. Цифры по неявкам в салонах США и Европы.';
+  'Клиент записался и не пришёл: с кого брать предоплату в салоне красоты, сколько, как написать правила отмены. 4 готовых сообщения и цифры по неявкам.';
 const PUBLISHED = '2026-12-03';
 const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,

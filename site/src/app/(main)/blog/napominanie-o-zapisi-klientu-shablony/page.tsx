@@ -8,18 +8,20 @@ import { SITE_URL } from '@/lib/site';
 const SLUG = 'napominanie-o-zapisi-klientu-shablony';
 const HERO = '/napominanie-o-zapisi-klientu-shablony.jpg';
 const TITLE = 'Напоминание о записи клиенту: шаблоны сообщений и приложения для салона красоты';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Напоминание о записи клиенту: 6 шаблонов для салона';
 const DESCRIPTION =
-  'Когда и как напоминать клиенту о записи: 6 шаблонов для WhatsApp и SMS, график сообщений и что проверить при выборе приложения для записи клиентов в салоне красоты.';
+  'Когда напоминать клиенту о записи: 6 шаблонов для WhatsApp и SMS, график сообщений и что проверить в приложении для записи клиентов салона красоты.';
 const PUBLISHED = '2026-12-03';
 const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,

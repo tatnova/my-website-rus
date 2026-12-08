@@ -9,7 +9,7 @@ const SLUG = 'mertvyj-yanvar-v-salone-krasoty';
 const HERO = '/mertvyj-yanvar-v-salone-krasoty.jpg';
 const TITLE = 'Мёртвый январь в салоне красоты: что работает вместо скидок';
 const DESCRIPTION =
-  'Мёртвый январь в салоне красоты: почему скидка не возвращает клиенток, сколько она стоит салону и 5 вещей, которые работают вместо неё. Акции на январь без потери чека, с цифрами по США, Европе и Израилю.';
+  'Почему январская скидка не возвращает клиенток, сколько она стоит салону красоты и 5 вещей, которые работают вместо неё. Калькулятор и чек-лист.';
 const PUBLISHED = '2026-12-03';
 const MODIFIED = '2026-12-03';
 
@@ -268,9 +268,9 @@ export default function ArticlePage() {
             <Link href="/cases/keys-prodvizhenie-parikmaherskoj-v-ssha-meta-ads" className={L}>Кейс парикмахерской в США</Link>
           </NumberLine>
           <P>
-            Почему клиентки, которые пришли один раз, потом пропадают, я разбирала в статье{' '}
-            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>«Почему клиенты перестали ходить в салон красоты»</Link>,
-            а про график на праздники — в статье{' '}
+            Почему клиентки, которые пришли один раз, потом пропадают и{' '}
+            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>как вернуть клиентов в салон</Link>, я разбирала
+            отдельно, а про график на праздники — в статье{' '}
             <Link href="/blog/rabotat-li-salonu-krasoty-31-dekabrya" className={L}>«Работать ли салону красоты 31 декабря и поднимать ли цены»</Link>.
           </P>
 

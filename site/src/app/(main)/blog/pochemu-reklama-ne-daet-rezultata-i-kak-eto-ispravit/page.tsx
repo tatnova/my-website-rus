@@ -1,23 +1,51 @@
 import Link from 'next/link';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
-import MidCta from '@/components/MidCta';
+import ArticleSchema from '@/components/ArticleSchema';
 import React from 'react';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import ArticleMonetization from '@/components/ArticleMonetization';
 
+const SLUG = 'pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit';
+const TITLE = 'Почему реклама салона красоты не даёт результата: 7 причин и что исправить';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Реклама салона красоты не даёт результата: 7 причин';
+const DESCRIPTION =
+  'Почему реклама в Instagram, Meta Ads и TikTok не приносит стабильных клиентов салону красоты. Разбираем 7 причин и систему привлечения клиентов.';
+
 export const metadata: Metadata = {
-  title: 'Почему реклама салона красоты не даёт результата: 7 причин и что исправить',
-  description: 'Почему реклама в Instagram, Meta Ads и TikTok не приносит стабильных клиентов салону красоты. Разбираем 7 причин и систему привлечения клиентов.',
+  title: { absolute: SEO_TITLE },
+  description: DESCRIPTION,
   keywords: ['реклама салона красоты', 'маркетинг для бьюти бизнеса', 'система привлечения клиентов'],
-  alternates: { canonical: `${SITE_URL}/blog/pochemu-reklama-ne-daet-rezultata-i-kak-eto-ispravit` },
+  alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
+  openGraph: { type: 'article', title: SEO_TITLE, description: DESCRIPTION, images: ['/luxury-salon-editorial.jpg'] },
 };
+
+const faq = [
+  {
+    q: 'Почему реклама салона красоты не окупается?',
+    a: 'Чаще всего проблема не в самой рекламе, а в том, что происходит после клика: слабый оффер, неудобная запись, долгие ответы, нет CRM и аналитики. Реклама приводит людей, но они теряются по дороге к записи.',
+  },
+  {
+    q: 'Что делать, если с рекламы есть заявки, но нет записей?',
+    a: 'Проверьте переписку. Отвечайте быстро, особенно вечером, и не присылайте только прайс: предложите конкретное время записи. Помогают готовые скрипты для WhatsApp и Instagram, CRM, чтобы заявки не терялись, и онлайн-запись 24/7.',
+  },
+  {
+    q: 'Что важнее: реклама или CRM?',
+    a: 'Одно без другого работает плохо. Реклама приводит людей, CRM помогает не терять их и превращать в постоянных клиентов.',
+  },
+  {
+    q: 'Как понять, на каком этапе салон теряет клиентов?',
+    a: 'Посчитайте за месяц три цифры: сколько пришло обращений, сколько из них записались и сколько новых клиенток пришли второй раз. Где цифра проседает сильнее всего, там и надо исправлять в первую очередь: рекламу, переписку или работу с повторными визитами.',
+  },
+];
 
 export default function BlogArticle() {
   return (
     <div className="min-h-screen bg-[#fafafa] text-[#1f1a17] selection:bg-[#fff1e4] selection:text-[#e8a16b] font-sans antialiased pb-24 md:pb-0">
+      <ArticleSchema slug={SLUG} title={TITLE} description={DESCRIPTION} image="/luxury-salon-editorial.jpg" published="2026-05-14" modified="2026-12-08" faq={faq} />
       
 
       {/* 2. RESTRAINED HERO SECTION */}
@@ -167,11 +195,6 @@ export default function BlogArticle() {
               </section>
 
               {/* WHAT TO DO SECTION — Functional Whitespace Design */}
-              {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-              <MidCta
-                text="Узнали свою ситуацию? Напишите нишу и город, и я скажу, что исправить в рекламе первым."
-                message="Здравствуйте! Прочитала статью «Почему реклама не даёт результата». Моя ниша и город: "
-              />
 
               <section id="solutions" className="pt-20 border-t border-gray-100 space-y-12">
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Что делать, если заявки есть, но нет записей</h2>
@@ -214,7 +237,7 @@ export default function BlogArticle() {
                    ].map(item => (
                      <div key={item.t} className="p-6 bg-white border border-gray-100 rounded-xl">
                         <span className="block font-bold mb-2">{item.t}</span>
-                        <span className="text-sm text-gray-500 font-medium leading-relaxed">{item.d} [2].</span>
+                        <span className="text-sm text-gray-500 font-medium leading-relaxed">{item.d}.</span>
                      </div>
                    ))}
                 </div>
@@ -225,13 +248,9 @@ export default function BlogArticle() {
               <section id="faq" className="pt-20 border-t border-gray-100 space-y-12">
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Частые вопросы</h2>
                 <div className="space-y-12">
-                   {[
-                     { q: 'Почему реклама не окупается?', a: 'Проблема чаще не в рекламе, а в воронке: слабый оффер, неудобная запись, отсутствие CRM или аналитики.' },
-                     { q: 'Что важнее: реклама или CRM?', a: 'Одно без другого работает плохо. Реклама приводит людей, CRM помогает не терять их и превращать в постоянных клиентов.' },
-                     { q: 'Какой нужен бюджет?', a: 'Зависит от города и ниши, но для тестового запуска часто достаточно от $300–500 [13].' }
-                   ].map(item => (
+                   {faq.map(item => (
                      <div key={item.q} className="space-y-4">
-                        <h4 className="text-lg font-bold">{item.q}</h4>
+                        <h3 className="text-lg font-bold">{item.q}</h3>
                         <p className="text-gray-500 leading-[1.8] font-medium">{item.a}</p>
                      </div>
                    ))}

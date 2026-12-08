@@ -10,18 +10,20 @@ const SLUG = 'klienty-pishut-no-ne-zapisyvayutsya';
 const HERO = '/klienty-pishut-no-ne-zapisyvayutsya.jpg';
 const TITLE =
   'Клиенты пишут, но не записываются: что отвечать на «сколько стоит», 10 скриптов для администратора салона красоты и что наука знает о цене';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Клиенты пишут, но не записываются: 10 скриптов для салона';
 const DESCRIPTION =
-  'Почему клиентки спрашивают цену и пропадают. Исследования о скорости ответа и психологии цены, 10 скриптов для администратора салона красоты и косметологии на русском и английском, аудит переписки за 15 минут и калькулятор потерь.';
+  'Почему клиентки спрашивают цену и пропадают. Что отвечать на «сколько стоит», 10 скриптов для администратора салона и аудит переписки за 15 минут.';
 const PUBLISHED = '2026-12-03';
 const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,
