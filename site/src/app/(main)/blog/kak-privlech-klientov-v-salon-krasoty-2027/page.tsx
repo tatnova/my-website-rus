@@ -9,18 +9,20 @@ import { SITE_URL } from '@/lib/site';
 const SLUG = 'kak-privlech-klientov-v-salon-krasoty-2027';
 const HERO = '/kak-privlech-klientov-v-salon-krasoty-2027.jpg';
 const TITLE = 'Как привлечь клиентов в салон красоты в 2027 году: 10 способов с цифрами, от Google и ИИ-поиска до рекламы и рекомендаций';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Как привлечь клиентов в салон красоты в 2027: 10 способов';
 const DESCRIPTION =
-  'Все способы привлечь клиентов в салон красоты в 2027 году: профиль Google и отзывы, ChatGPT и ИИ-поиск, реклама в Instagram и Google, маркетплейсы, рекомендации и своя база. Цифры 2026 года по США и Европе, калькулятор стоимости клиентки и план на январь–март.';
+  'Как привлечь клиентов в салон красоты: профиль Google и отзывы, ИИ-поиск, реклама в Instagram, рекомендации и своя база. С цифрами и калькулятором.';
 const PUBLISHED = '2026-12-03';
 const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,

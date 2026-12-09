@@ -9,7 +9,7 @@ import { HOME_WHATSAPP_TEXT } from '@/lib/whatsapp-message';
 const HOME_WHATSAPP_URL = `https://wa.me/972552468903?text=${encodeURIComponent(HOME_WHATSAPP_TEXT)}`;
 
 const socialLinks = [
-  { label: 'WhatsApp', href: 'https://wa.me/972552468903', icon: '💬' },
+  { label: 'WhatsApp', href: HOME_WHATSAPP_URL, icon: '💬' },
   { label: 'Telegram', href: 'https://t.me/mailovaja', icon: '✈️' },
   { label: 'Instagram', href: 'https://www.instagram.com/ads_target_pr/', icon: '◎' },
   { label: 'Facebook', href: 'https://www.facebook.com/newadstarget', icon: 'f' },

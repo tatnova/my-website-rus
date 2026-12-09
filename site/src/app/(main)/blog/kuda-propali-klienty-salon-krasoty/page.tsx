@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import MidCta from '@/components/MidCta';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks from '@/components/RelatedLinks';
@@ -9,19 +8,21 @@ import ArticleMonetization from '@/components/ArticleMonetization';
 
 const SLUG = 'kuda-propali-klienty-salon-krasoty';
 const HERO = '/kuda-propali-klienty-salon-krasoty.jpg';
-const TITLE = 'Почему клиенты перестали ходить в салон красоты и как их вернуть: 7 причин (2026)';
+const TITLE = 'Почему клиенты перестали ходить в салон красоты и как их вернуть: 7 причин';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Как вернуть клиентов в салон красоты: 7 причин, почему ушли';
 const DESCRIPTION =
-  'Нет клиентов в салоне красоты: что делать? 528 комментариев клиенток в Threads: 7 причин, почему клиенты перестали ходить в салон, как вернуть клиентов и чек-лист на ноябрь. Примеры из Израиля и США.';
+  'Как вернуть клиентов в салон красоты: 528 комментариев клиенток о том, почему они перестали ходить, что делать с каждой причиной и пошаговый план.';
 const PUBLISHED = '2026-11-09';
-const MODIFIED = '2026-11-20';
+const MODIFIED = '2026-12-08';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,
@@ -85,12 +86,43 @@ const steps = [
 
 const checklist = [
   'Посчитать, откуда пришли последние 5 новых клиенток.',
-  'Сравнить обращения и записи за октябрь с прошлым годом.',
+  'Сравнить обращения и записи за последний месяц с тем же месяцем прошлого года.',
   'Написать клиенткам, которые не были больше 60 дней, с конкретным свободным окном.',
   'Добавить в прайс короткую или базовую услугу на 60 минут.',
   'Ввести запись на следующий визит при оплате и напоминание накануне сообщением.',
   'Проверить, сколько минут проходит до ответа на новое сообщение, особенно вечером.',
   'Предупредить о новых ценах на январь за 3–4 недели, если планируете повышение.',
+];
+
+const comebackSteps = [
+  {
+    title: 'Найдите, кто перестал ходить',
+    text: 'Откройте программу записи и выпишите клиенток, которые не были больше 60 дней. Если обычный интервал у вас 3 недели, смотрите тех, кто пропустил два визита подряд.',
+  },
+  {
+    title: 'Поймите, где вы их теряете',
+    text: 'Ответьте на три вопроса из блока выше: стало меньше обращений, меньше записей или новые не возвращаются. От ответа зависит, что чинить: рекламу, переписку или работу после визита.',
+  },
+  {
+    title: 'Напишите лично и предложите конкретное окно',
+    text: 'Не рассылку «у нас скидка», а сообщение по имени: «Анна, давно вас не было. Есть четверг в 18:00 или суббота в 11:00, какое удобнее?». Конкретное время работает лучше любой акции.',
+  },
+  {
+    title: 'Дайте повод вернуться без скидки',
+    text: 'Если клиентка ушла из-за денег или времени, добавьте базовую или короткую услугу на 60 минут и пакет на 2–3 визита с фиксированной ценой. Так она остаётся с вами, а не уходит в «сделаю сама».',
+  },
+  {
+    title: 'Запишите на следующий визит прямо при оплате',
+    text: 'Пришедшую клиентку сразу записывайте на следующий раз и напоминайте сообщением накануне. Это удерживает интервал между визитами, а значит и выручку.',
+  },
+  {
+    title: 'Отвечайте новым клиенткам за 5–10 минут',
+    text: 'Пока вы возвращаете старых, новые не должны ждать ответа часами. Сразу предлагайте 2 варианта времени, а не только прайс. Ориентир: в запись доходит 20–25% обращений.',
+  },
+  {
+    title: 'Через месяц посчитайте результат',
+    text: 'Сколько клиенток получили сообщение, сколько ответили и сколько записались. Тем, кто промолчал, второй раз пишите не раньше чем через 3–4 недели и с другим поводом.',
+  },
 ];
 
 const faq = [
@@ -111,7 +143,7 @@ const faq = [
     a: 'Те же 7 причин работают и там. Отличие в канале: в Израиле клиентки пишут в WhatsApp и ждут ответа сразу, в США важны онлайн-запись и быстрый ответ в Instagram. Начните с напоминания о повторном визите и записи на следующий раз прямо при оплате.',
   },
   {
-    q: 'Почему клиенты перестали ходить в салон красоты в 2026 году?',
+    q: 'Почему клиенты перестали ходить в салон красоты?',
     a: 'По ответам клиенток три главные причины: дорого (30%), надоел гель и хочется натуральности (23%), жалко времени на долгую процедуру и запись (18%). Уход к другому мастеру встречается реже.',
   },
   {
@@ -237,10 +269,10 @@ export default function ArticlePage() {
             </Link>
             <div className="kp-rise mt-10 max-w-3xl">
               <div className="inline-flex rounded-full bg-white/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#f2c29b] backdrop-blur">
-                Разбор · <time dateTime={PUBLISHED}>9 ноября 2026</time> · обновлено <time dateTime={MODIFIED}>10 ноября 2026</time>
+                Разбор · <time dateTime={PUBLISHED}>9 ноября 2026</time> · обновлено <time dateTime={MODIFIED}>8 декабря 2026</time>
               </div>
               <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] md:text-6xl">
-                Почему клиенты перестали ходить в салон красоты и как их вернуть: 7 причин (2026)
+                Почему клиенты перестали ходить в салон красоты и как их вернуть: 7 причин
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
                 Нет клиентов в салоне красоты и непонятно, что делать? Под одним постом в Threads клиентки оставили 528 комментариев о том, почему
@@ -283,14 +315,15 @@ export default function ArticlePage() {
               <li><a href="#what-to-do" className="hover:text-[#c97d45]">Что делать с каждой причиной</a></li>
               <li><a href="#israel-usa" className="hover:text-[#c97d45]">Израиль и США</a></li>
               <li><a href="#diagnostics" className="hover:text-[#c97d45]">Где вы теряете клиенток</a></li>
-              <li><a href="#checklist" className="hover:text-[#c97d45]">Чек-лист на ноябрь</a></li>
+              <li><a href="#kak-vernut" className="hover:text-[#c97d45]">Как вернуть клиентов: пошагово</a></li>
+              <li><a href="#checklist" className="hover:text-[#c97d45]">Чек-лист до тихого сезона</a></li>
               <li><a href="#faq" className="hover:text-[#c97d45]">Частые вопросы</a></li>
             </ol>
           </nav>
 
           {/* Ситуация */}
           <Section id="situation">
-            <h2 className="mt-14 text-3xl font-black md:text-4xl">Что происходит с записями в салонах осенью 2026</h2>
+            <h2 className="mt-14 text-3xl font-black md:text-4xl">Что мастера говорят о записях</h2>
             <p className="mt-4 text-[18px] leading-8 text-gray-700">
               Мастера и владелицы салонов пишут одно и то же: «Клиентов нет, новые не идут, старые уходят. Такого не было никогда».
               Мастера в Европе и США добавляют, что ноябрь пустой до середины декабря.
@@ -387,7 +420,7 @@ export default function ArticlePage() {
 
           {/* Что делать */}
           <Section id="what-to-do">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">Как вернуть клиентов в салон красоты: что делать с каждой причиной</h2>
+            <h2 className="mt-16 text-3xl font-black md:text-4xl">Что делать с каждой из 7 причин</h2>
 
             <Reason n={1} title="«Дорого» (30%)">
               <p>
@@ -464,11 +497,6 @@ export default function ArticlePage() {
             </Reason>
           </Section>
 
-          {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-          <MidCta
-            text="Записей стало меньше? Напишите нишу и город, и я посмотрю, где вы теряете клиенток: в рекламе, в профиле или в переписке."
-            message="Здравствуйте! Прочитала статью «Почему клиенты перестали ходить в салон». Моя ниша и город: "
-          />
 
           {/* Израиль и США */}
           <Section id="israel-usa">
@@ -500,7 +528,7 @@ export default function ArticlePage() {
           <Section id="diagnostics">
             <h2 className="mt-16 text-3xl font-black md:text-4xl">Нет клиентов в салоне красоты: как понять, где вы их теряете</h2>
             <p className="mt-4 text-[18px] leading-8 text-gray-700">
-              Ответьте на три вопроса по цифрам за октябрь и за тот же месяц прошлого года.
+              Ответьте на три вопроса по цифрам за последний месяц и за тот же месяц прошлого года.
             </p>
             <div className="mt-8 space-y-3">
               {steps.map((s, i) => (
@@ -520,11 +548,40 @@ export default function ArticlePage() {
             </p>
           </Section>
 
+          {/* Пошаговый план: главный запрос статьи «как вернуть клиентов в салон красоты» */}
+          <Section id="kak-vernut">
+            <h2 className="mt-16 text-3xl font-black md:text-4xl">Как вернуть клиентов в салон красоты: пошагово</h2>
+            <p className="mt-4 text-[18px] leading-8 text-gray-700">
+              Причины разобрали, теперь порядок действий. Шаги идут от простого к сложному: первые три можно сделать за один вечер с телефоном
+              и программой записи.
+            </p>
+            <ol className="mt-8 space-y-4">
+              {comebackSteps.map((step, i) => (
+                <li key={step.title} className="flex gap-4 rounded-[24px] border border-[#f6dcc5] bg-white p-5 shadow-sm md:p-6">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1f1712] text-sm font-black text-[#f2c29b]">
+                    {i + 1}
+                  </span>
+                  <div>
+                    <h3 className="text-lg font-black leading-snug md:text-xl">{step.title}</h3>
+                    <p className="mt-2 text-[16px] leading-7 text-gray-700">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 text-[18px] leading-8 text-gray-700">
+              Готовые тексты для такого сообщения, в том числе для тех, кто не был больше 90 дней, есть в статье{' '}
+              <Link href="/blog/rassylka-klientam-salona-krasoty" className="font-bold text-[#c97d45] underline">
+                «Рассылка клиентам салона красоты: 10 готовых текстов»
+              </Link>
+              .
+            </p>
+          </Section>
+
           {/* Чек-лист */}
           <Section id="checklist">
-            <h2 className="mt-16 text-3xl font-black md:text-4xl">Чек-лист на ноябрь, чтобы январь не был пустым</h2>
+            <h2 className="mt-16 text-3xl font-black md:text-4xl">Чек-лист, чтобы тихий сезон не был пустым</h2>
             <p className="mt-4 text-[18px] leading-8 text-gray-700">
-              В ноябре думаем о январе, в декабре работаем на него, в январе получаем выручку. Каждый пункт можно сделать за неделю.
+              Тихие месяцы в салоне готовят заранее: клиентки должны успеть записаться, а о новых ценах лучше предупредить за 3–4 недели. Каждый пункт можно сделать за неделю.
             </p>
             <ol className="mt-8 space-y-3">
               {checklist.map((item, i) => (

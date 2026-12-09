@@ -1,19 +1,50 @@
 import Link from 'next/link';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
-import MidCta from '@/components/MidCta';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import ArticleMonetization from '@/components/ArticleMonetization';
+import ArticleSchema from '@/components/ArticleSchema';
+import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site';
 
-export const metadata = {
-  title: 'Как заполнить запись в новом салоне красоты в США за 6 недель без демпинга',
-  description:
-    'Стратегия 2026 для нового салона красоты в США: локальный таргет, Local SEO, high-ticket услуги, AI-автоматизация и рост LTV без скидок.',
+const SLUG = 'kak-zapolnit-zapis';
+const TITLE = 'Как заполнить запись в новом салоне красоты в США за 6 недель без демпинга';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Как заполнить запись в новом салоне в США за 6 недель';
+const DESCRIPTION =
+  'Как заполнить запись в новом салоне красоты в США без скидок: локальный таргет, Local SEO, дорогие услуги, напоминания против неявок и повторные визиты.';
+const HERO = '/beauty-client-acquisition-strategy-funnel.jpg';
+
+export const metadata: Metadata = {
+  title: { absolute: SEO_TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
+  openGraph: { type: 'article', title: SEO_TITLE, description: DESCRIPTION, images: [HERO] },
 };
+
+const faq = [
+  {
+    q: 'Сколько времени нужно, чтобы заполнить запись в новом салоне?',
+    a: 'Если реклама, профиль в Google и запись работают вместе, первые недели уходят на тесты, а к шестой неделе понятно, какие услуги и объявления приводят клиенток. Без системы и только на скидках запись может так и не стать стабильной.',
+  },
+  {
+    q: 'Стоит ли новому салону начинать со скидок?',
+    a: 'Лучше нет. Скидка приводит тех, кто пришёл за низкой ценой и уйдёт к следующей акции. Новому салону выгоднее показывать работы, отзывы и одну-две дорогие услуги, например сложное окрашивание или anti-age уход.',
+  },
+  {
+    q: 'На каком расстоянии от салона показывать рекламу?',
+    a: 'В городах США обычно в радиусе 3–5 миль вокруг салона. Так рекламу видят люди, которые живут или работают рядом и могут прийти без долгой дороги.',
+  },
+  {
+    q: 'Зачем новому салону Google-профиль, если есть реклама в Instagram?',
+    a: 'Увидев рекламу, многие сначала ищут салон в Google Maps, смотрят отзывы и фото. Если профиля нет или он пустой, клиентка уходит к соседнему салону, хотя реклама уже сработала.',
+  },
+];
 
 export default function ArticlePage() {
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900 selection:bg-[#fff1e4] selection:text-[#e8a16b]">
+      <ArticleSchema slug={SLUG} title={TITLE} description={DESCRIPTION} image={HERO} published="2026-05-14" modified="2026-12-08" faq={faq} />
       <main>
         <section className="bg-gradient-to-br from-[#fff8f1] via-white to-[#f8f2ea] px-6 py-12 lg:py-16">
           <div className="mx-auto max-w-6xl">
@@ -62,6 +93,7 @@ export default function ArticlePage() {
                   <a href="#ai" className="hover:text-[#e8a16b]">4. AI и no-shows</a>
                   <a href="#ltv" className="hover:text-[#e8a16b]">5. LTV и удержание</a>
                   <a href="#result" className="hover:text-[#e8a16b]">Результаты</a>
+                  <a href="#faq" className="hover:text-[#e8a16b]">Частые вопросы</a>
                   <a href="#final" className="hover:text-[#e8a16b]">Вывод</a>
                 </div>
               </div>
@@ -155,12 +187,6 @@ export default function ArticlePage() {
                   </p>
                 </section>
 
-                {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-                <MidCta
-                  text="Открываете салон в США? Напишите нишу и город, и я скажу, с чего начать, чтобы заполнить запись."
-                  message="Здравствуйте! Прочитала статью «Как заполнить запись в новом салоне». Моя ниша и город: "
-                />
-
                 <section id="ai">
                   <h2>4. AI-автоматизация и снижение no-shows</h2>
                   <p>
@@ -230,6 +256,16 @@ export default function ArticlePage() {
                   </ul>
                 </section>
 
+                <section id="faq">
+                  <h2>Частые вопросы</h2>
+                  {faq.map((f) => (
+                    <div key={f.q}>
+                      <h3>{f.q}</h3>
+                      <p>{f.a}</p>
+                    </div>
+                  ))}
+                </section>
+
                 <section id="final">
                   <h2>Вывод</h2>
                   <p>
@@ -252,6 +288,7 @@ export default function ArticlePage() {
                     <a href="#visual" className="block hover:text-[#e8a16b]">Editorial-визуал</a>
                     <a href="#ai" className="block hover:text-[#e8a16b]">AI и no-shows</a>
                     <a href="#ltv" className="block hover:text-[#e8a16b]">LTV и удержание</a>
+                    <a href="#faq" className="block hover:text-[#e8a16b]">Частые вопросы</a>
                   </div>
                 </div>
 

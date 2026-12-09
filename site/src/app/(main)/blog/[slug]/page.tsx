@@ -3,7 +3,7 @@ import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import MidCta, { splitInMiddle } from '@/components/MidCta';
+import ArticleSchema from '@/components/ArticleSchema';
 import { getArticle, getArticles } from '@/lib/content';
 import { SITE_URL } from '@/lib/site';
 import ArticleMonetization from '@/components/ArticleMonetization';
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: { absolute: a.seo_title },
     description: a.description,
     alternates: { canonical: `${SITE_URL}/blog/${a.slug}` },
-    openGraph: a.cover ? { images: [a.cover] } : undefined,
+    openGraph: { type: 'article', title: a.seo_title, description: a.description, ...(a.cover ? { images: [a.cover] } : {}) },
   };
 }
 
@@ -33,10 +33,10 @@ const dateFormat = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'lo
 export default async function MarkdownArticlePage({ params }: Props) {
   const a = getArticle((await params).slug);
   if (!a) notFound();
-  const [top, bottom] = splitInMiddle(a.html);
 
   return (
     <main className="bg-[#fff8f1] text-gray-900">
+      <ArticleSchema slug={a.slug} title={a.title} description={a.description} image={a.cover} published={a.date} modified={a.updated || a.date} />
       <article className="mx-auto max-w-3xl px-5 py-10 md:py-16">
         <Link href="/blog" className="text-sm font-bold text-[#c97d45]">
           ← Все статьи
@@ -48,15 +48,9 @@ export default async function MarkdownArticlePage({ params }: Props) {
 
         <h1 className="mt-4 text-3xl font-black leading-tight md:text-5xl">{a.title}</h1>
 
-        <div className="case-body mt-10 text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: top }} />
+        <div className="case-body mt-10 text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: a.html }} />
 
-        {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-        <MidCta
-          text="Хотите так же для своего бизнеса? Напишите нишу и город, и я скажу, с чего начать."
-          message={`Здравствуйте! Прочитала статью «${a.title}». Моя ниша и город: `}
-        />
-
-        {bottom && <div className="case-body text-[18px] leading-8 text-gray-800" dangerouslySetInnerHTML={{ __html: bottom }} />}
+        {/* Одна кнопка WhatsApp в конце статьи (в блоке автора) плюс кнопка в шапке */}
 
         <AuthorBox message={`Здравствуйте! Прочитала статью «${a.title}». Моя ниша и город: `} />
         <ArticleMonetization slug={a.slug} />

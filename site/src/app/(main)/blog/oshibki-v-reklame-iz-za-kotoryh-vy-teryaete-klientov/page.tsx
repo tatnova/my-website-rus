@@ -1,77 +1,68 @@
 import Link from 'next/link';
 import AuthorBox from '@/components/AuthorBox';
 import RelatedLinks, { similarCases } from '@/components/RelatedLinks';
-import MidCta from '@/components/MidCta';
+import ArticleSchema from '@/components/ArticleSchema';
 
 import React from 'react';
 import type { Metadata } from 'next';
 import { SITE_URL } from '@/lib/site';
-import Script from 'next/script';
 import ResponsiveImage from '@/components/ResponsiveImage';
 import ArticleMonetization from '@/components/ArticleMonetization';
 
 // 7, 9. SEO & MASTER TEMPLATE CONSISTENCY
 
-const SLUG = 'blog/oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov';
-const URL = `${SITE_URL}/${SLUG}`;
+const SLUG = 'oshibki-v-reklame-iz-za-kotoryh-vy-teryaete-klientov';
+const URL = `${SITE_URL}/blog/${SLUG}`;
+const TITLE = 'Ошибки в рекламе, из-за которых вы теряете клиентов: главные ловушки бьюти-бизнеса';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Ошибки в рекламе салона красоты: 6 причин потери клиентов';
+const DESCRIPTION =
+  'Разбор 6 ошибок в рекламе салона красоты, из-за которых дорожает клиент и пустеет запись. Как уйти от цикла «густо-пусто» и не терять прибыль.';
+const HERO = '/beauty-marketing-traps.jpg';
 
 export const metadata: Metadata = {
-  title: 'Ошибки в рекламе, из-за которых вы теряете клиентов: главные ловушки бьюти-бизнеса',
-  description: 'Разбор 6 критических ошибок маркетинга в бьюти-сфере. Узнайте, почему вы теряете до 30% прибыли и как избежать цикла «густо/пусто» в 2026 году.',
+  title: { absolute: SEO_TITLE },
+  description: DESCRIPTION,
   keywords: ['реклама салона красоты', 'маркетинг бьюти бизнеса', 'ошибки в рекламе', 'привлечение клиентов США', 'no-shows'],
   alternates: { canonical: URL },
   openGraph: {
-    title: '6 ошибок в рекламе салона красоты, которые убивают вашу запись',
-    description: 'Анализ рынка и системные решения для бьюти-бизнеса. Как избежать потери прибыли и неявок клиентов.',
+    title: SEO_TITLE,
+    description: DESCRIPTION,
     url: URL,
     type: 'article',
-    images: [{ url: '/beauty-marketing-traps.jpg', width: 479, height: 267 }]
+    images: [{ url: HERO, width: 479, height: 267 }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ошибки в рекламе, из-за которых вы теряете клиентов',
-    images: ['/beauty-marketing-traps.jpg'],
-  }
+    title: SEO_TITLE,
+    images: [HERO],
+  },
 };
 
+// Вопросы и ответы: те же тексты в блоке на странице и в разметке FAQPage.
+const faq = [
+  {
+    q: 'На каком расстоянии должна работать реклама салона?',
+    a: 'Для бьюти-бизнеса в США и Европе обычно в радиусе 3–5 миль (5–8 км) вокруг салона. За пределами этой зоны стоимость привлечения клиента резко возрастает.',
+  },
+  {
+    q: 'Как снизить количество неявок (no-shows)?',
+    a: 'Брать небольшой депозит, 10–30% от чека, при записи через соцсети и присылать подтверждение накануне визита. Система записи с ИИ может сама запрашивать подтверждение или депозит у тех, кто чаще не приходит.',
+  },
+  {
+    q: 'Почему демпинг вредит новому салону?',
+    a: 'Демпинг привлекает нелояльных клиентов и обесценивает бренд. Они приходят за низкой ценой и уходят к следующей акции. Систему лучше строить на качестве, сервисе и повторных визитах.',
+  },
+  {
+    q: 'Куда вести рекламу: на сайт, в профиль или в WhatsApp?',
+    a: 'Туда, где человек сразу видит ту услугу, на которую кликнул, и может записаться в одно касание. Если реклама про сложное окрашивание, а ведёт на общий прайс, часть людей уходит, не написав.',
+  },
+];
+
 export default function BlogArticle() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": "Ошибки в рекламе, из-за которых вы теряете клиентов",
-    "image": `${SITE_URL}/beauty-marketing-traps.jpg`,
-    "author": { "@type": "Person", "name": "Татьяна Ричманн" },
-    "datePublished": "2026-05-14",
-    "publisher": { "@type": "Organization", "name": "Adsnew.Beauty" }
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "На каком расстоянии должна работать реклама салона?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Для бьюти-бизнеса оптимальный радиус составляет 3–5 миль (5–8 км). За пределами этой зоны стоимость привлечения клиента (CAC) резко возрастает."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Как снизить количество неявок (no-shows)?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Внедрение небольшого депозита (10–30% от чека) при бронировании через соцсети сокращает количество неявок почти до нуля."
-        }
-      }
-    ]
-  };
-
   return (
     <div className="min-h-screen bg-[#fafafa] text-[#1f1a17] selection:bg-[#fff1e4] selection:text-[#e8a16b] font-sans antialiased">
-      <Script id="article-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <ArticleSchema slug={SLUG} title={TITLE} description={DESCRIPTION} image={HERO} published="2026-05-14" modified="2026-12-08" faq={faq} />
 
 
       {/* HERO SECTION */}
@@ -79,7 +70,7 @@ export default function BlogArticle() {
         <div className="mx-auto max-w-3xl text-left">
           <div className="mb-6 flex items-center gap-3 text-[10px] font-bold uppercase tracking-wider text-[#e8a16b]">
             <span className="w-6 h-[1px] bg-[#e8a16b]"></span>
-            Audit Strategy • 2026
+            Разбор ошибок
           </div>
           
           <h1 className="text-3xl font-bold leading-[1.15] md:text-5xl lg:text-6xl tracking-tight text-[#1f1a17] mb-10">
@@ -95,7 +86,7 @@ export default function BlogArticle() {
               </div>
             </div>
             <div className="hidden md:flex gap-10 text-[11px] font-bold text-gray-300 uppercase tracking-widest">
-              <div>Updated May 2026</div>
+              <div>Обновлено 8 декабря 2026</div>
             </div>
           </div>
         </div>
@@ -174,12 +165,6 @@ export default function BlogArticle() {
                     <p>Направлять весь рекламный трафик на главную страницу или в общий профиль — это способ «сжечь» бюджет. Пользователь кликает на рекламу «сложного окрашивания», а попадает в общий прайс-лист. Каждое объявление должно вести на <strong>персонализированную страницу</strong> конкретной услуги.</p>
                   </div>
 
-                  {/* Одна кнопка связи в середине статьи: в шапке и футере кнопки уже есть */}
-                  <MidCta
-                    text="Хотите найти, где ваша реклама теряет клиентов? Напишите нишу и город, и я скажу, что проверить первым."
-                    message="Здравствуйте! Прочитала статью про ошибки в рекламе. Моя ниша и город: "
-                  />
-
                   <div className="space-y-6">
                     <h3 className="text-xl font-bold tracking-tight text-[#1f1a17]">4. Эпидемия No-shows (неявок)</h3>
                     <p>На рынках США и Европы убытки от неявок могут уничтожить всю рентабельность маркетинга. Внедрение небольшого <strong>депозита (10–30% от чека)</strong> при бронировании через соцсети сокращает количество неявок почти до нуля, защищая время мастера.</p>
@@ -201,14 +186,12 @@ export default function BlogArticle() {
               <section id="faq" className="pt-20 border-t border-gray-100 space-y-12">
                 <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#1f1a17]">Вопросы и ответы</h2>
                 <div className="space-y-10">
-                   <div className="space-y-3">
-                      <h4 className="text-lg font-bold tracking-tight">Как AI помогает снизить количество неявок?</h4>
-                      <p className="text-base text-gray-500 font-medium">Система анализирует поведение клиента и автоматически запрашивает подтверждение или депозит при высоком риске неявки.</p>
-                   </div>
-                   <div className="space-y-3">
-                      <h4 className="text-lg font-bold tracking-tight">Почему демпинг вредит новому салону?</h4>
-                      <p className="text-base text-gray-500 font-medium">Демпинг привлекает нелояльных клиентов и обесценивает бренд. В 2026 году важно строить систему на качестве и сервисе, а не на низкой цене.</p>
-                   </div>
+                  {faq.map((f) => (
+                    <div key={f.q} className="space-y-3">
+                      <h3 className="text-lg font-bold tracking-tight">{f.q}</h3>
+                      <p className="text-base text-gray-500 font-medium">{f.a}</p>
+                    </div>
+                  ))}
                 </div>
               </section>
 
@@ -261,7 +244,7 @@ export default function BlogArticle() {
                    <div className="text-[10px] text-gray-300 uppercase tracking-widest">Article Data</div>
                    <div className="space-y-3">
                       <div className="flex justify-between"><span>Read Time</span><span className="text-black">8 min</span></div>
-                      <div className="flex justify-between"><span>Updated</span><span className="text-black">May 2026</span></div>
+                      <div className="flex justify-between"><span>Updated</span><span className="text-black">Dec 2026</span></div>
                    </div>
                 </div>
               </div>

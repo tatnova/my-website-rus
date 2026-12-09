@@ -10,18 +10,20 @@ import ArticleMonetization from '@/components/ArticleMonetization';
 const SLUG = 'chto-podarit-klientam-salona-krasoty-na-novyj-god';
 const HERO = '/chto-podarit-klientam-salona-krasoty-na-novyj-god.jpg';
 const TITLE = 'Что подарить клиентам салона красоты на Новый год: идеи и мини-подарки, которые не выбросят';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Что подарить клиентам салона на Новый год: идеи подарков';
 const DESCRIPTION =
-  'Что подарить клиентам салона красоты на Новый год: идеи для косметологии, парикмахерской и спа, мини-подарки недорого, что не дарить и какой подарок вернёт клиентку в январе.';
+  'Что подарить клиентам на Новый год: идеи для косметолога, парикмахера и спа, мини-подарки недорого, что не дарить и подарок, который вернёт в январе.';
 const PUBLISHED = '2026-11-17';
-const MODIFIED = '2026-11-20';
+const MODIFIED = '2026-12-08';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,
@@ -119,6 +121,30 @@ const ideas = [
   { niche: 'Парикмахерская', thing: 'дорожный формат маски или термозащиты', procedure: 'уходовая процедура к окрашиванию или стрижке' },
   { niche: 'Спа, массаж', thing: 'чай, соль для ванны', procedure: '+15 минут к спа-программе или массажу' },
   { niche: 'Салон с несколькими услугами', thing: 'крем для рук, сладости', procedure: 'пробная услуга другого направления салона' },
+];
+
+// Блок под запрос «что подарить клиентам на новый год от парикмахера».
+const hairIdeas = [
+  {
+    title: 'Дорожный формат маски или термозащиты',
+    text: 'Тем же средством, которым вы работаете в кресле. Клиентка пробует его дома и в январе спрашивает полный объём уже у вас.',
+  },
+  {
+    title: 'Уход к следующему окрашиванию или стрижке',
+    text: 'Открытка «уходовая процедура в подарок» с датами с 10 по 31 января. Это самый полезный подарок для салона: он приводит клиентку в пустой месяц.',
+  },
+  {
+    title: 'Бесплатная коррекция между визитами',
+    text: 'Подровнять чёлку или окантовку в январе за 10–15 минут. Клиентке приятно, а вы получаете повод записать её на полную стрижку.',
+  },
+  {
+    title: 'Шёлковая резинка или мягкая заколка',
+    text: 'Вещь, которой пользуются каждый день и которая бережёт волосы после укладки. Без логотипа или с маленьким, как в правиле выше.',
+  },
+  {
+    title: 'Открытка от мастера по имени',
+    text: 'Пара строк о том, что вы делали вместе за год, и предложение даты в январе. Вместе с любым подарком из списка она работает лучше, чем подарок сам по себе.',
+  },
 ];
 
 const costRows = [
@@ -226,7 +252,7 @@ export default function ArticlePage() {
             </Link>
             <div className="mt-10 max-w-3xl">
               <div className="inline-flex rounded-full bg-white/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-[#f2c29b] backdrop-blur">
-                Идеи · <time dateTime={PUBLISHED}>17 ноября 2026</time>
+                Идеи · <time dateTime={PUBLISHED}>17 ноября 2026</time> · обновлено <time dateTime={MODIFIED}>8 декабря 2026</time>
               </div>
               <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] md:text-6xl">{TITLE}</h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80 md:text-xl">
@@ -267,6 +293,7 @@ export default function ArticlePage() {
             <ol className="mt-4 grid gap-2 text-[16px] font-semibold text-gray-700 md:grid-cols-2">
               <li><a href="#ne-darit" className="hover:text-[#c97d45]">Что не стоит дарить</a></li>
               <li><a href="#mini-podarki" className="hover:text-[#c97d45]">Мини-подарки недорого</a></li>
+              <li><a href="#parikmaher" className="hover:text-[#c97d45]">Что подарить клиентам парикмахеру</a></li>
               <li><a href="#yanvar" className="hover:text-[#c97d45]">Подарок, который вернёт в январе</a></li>
               <li><a href="#skolko-stoit" className="hover:text-[#c97d45]">Сколько стоит подарок всем</a></li>
               <li><a href="#sertifikaty" className="hover:text-[#c97d45]">Подарочные сертификаты</a></li>
@@ -311,6 +338,26 @@ export default function ArticlePage() {
                 </div>
               ))}
             </div>
+          </Section>
+
+          <Section id="parikmaher">
+            <h2 className="mt-16 text-3xl font-black md:text-4xl">Что подарить клиентам парикмахеру</h2>
+            <p className="mt-4 text-[18px] leading-8 text-gray-700">
+              У парикмахера своё преимущество: клиентка приходит регулярно, и подарок можно привязать к следующей стрижке или окрашиванию.
+              Пять идей, которые не выбросят.
+            </p>
+            <ol className="mt-8 space-y-3">
+              {hairIdeas.map((idea, i) => (
+                <li key={idea.title} className="flex gap-4 rounded-2xl border border-[#f6dcc5] bg-white p-4 shadow-sm md:p-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e8a16b] text-sm font-black text-white">
+                    {i + 1}
+                  </span>
+                  <span className="pt-1 text-[16px] leading-7 text-gray-700">
+                    <strong className="text-gray-900">{idea.title}.</strong> {idea.text}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </Section>
 
           <Section id="yanvar">

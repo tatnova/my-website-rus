@@ -8,18 +8,20 @@ import { SITE_URL } from '@/lib/site';
 const SLUG = 'rassylka-klientam-salona-krasoty';
 const HERO = '/rassylka-klientam-salona-krasoty.jpg';
 const TITLE = 'Рассылка клиентам салона красоты: когда напоминать о себе, 10 готовых текстов и что написать тем, кто давно не приходил';
+// Короткий заголовок для Google (до 60 знаков); на странице остаётся полный TITLE.
+const SEO_TITLE = 'Рассылка клиентам салона красоты: 10 готовых текстов';
 const DESCRIPTION =
-  'Рассылка клиентам салона красоты на весь год: три сезона, когда клиентки сами готовы вернуться (Новый год, весна, сентябрь), кому и как часто писать, и 10 готовых текстов для WhatsApp и SMS, в том числе для тех, кто давно не приходил.';
+  'Когда клиентки сами готовы вернуться, кому и как часто писать, и 10 готовых текстов рассылки для WhatsApp и SMS, в том числе тем, кто давно не был.';
 const PUBLISHED = '2026-12-03';
 const MODIFIED = '2026-12-03';
 
 export const metadata: Metadata = {
-  title: { absolute: TITLE },
+  title: { absolute: SEO_TITLE },
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/blog/${SLUG}` },
   openGraph: {
     type: 'article',
-    title: TITLE,
+    title: SEO_TITLE,
     description: DESCRIPTION,
     images: [HERO],
     publishedTime: PUBLISHED,
@@ -321,8 +323,9 @@ export default function ArticlePage() {
           />
           <P>
             Клиенткам, которые не были больше 180 дней, хватит одного сезонного сообщения и одного приглашения. Не заваливайте их
-            сообщениями. Почему клиентки вообще перестают ходить, разобрано в статье{' '}
-            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>«Куда пропали клиенты в салоне красоты»</Link>.
+            сообщениями. Почему клиентки вообще перестают ходить и{' '}
+            <Link href="/blog/kuda-propali-klienty-salon-krasoty" className={L}>как вернуть клиентов в салон</Link> по шагам, разобрано в
+            отдельной статье.
           </P>
 
           <H2 id="dekabr">Декабрь: как разложить рассылку перед Новым годом</H2>
