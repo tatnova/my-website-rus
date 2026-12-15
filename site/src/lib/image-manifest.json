@@ -625,6 +625,39 @@
       1200
     ]
   },
+  "/uploads/cases/massazh-ssha-675-zayavok/kabinet-kampanii-rashod.jpg": {
+    "base": "/img/uploads-cases-massazh-ssha-675-zayavok-kabinet-kampanii-rashod",
+    "width": 1517,
+    "height": 784,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
+  "/uploads/cases/massazh-ssha-675-zayavok/kabinet-kampanii-zayavki.jpg": {
+    "base": "/img/uploads-cases-massazh-ssha-675-zayavok-kabinet-kampanii-zayavki",
+    "width": 1517,
+    "height": 784,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
+  "/uploads/cases/massazh-ssha-675-zayavok/kabinet-obyavleniya.jpg": {
+    "base": "/img/uploads-cases-massazh-ssha-675-zayavok-kabinet-obyavleniya",
+    "width": 1507,
+    "height": 812,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
   "/uploads/cases/obuchenie-pmu-germaniya/cover-clean.jpg": {
     "base": "/img/uploads-cases-obuchenie-pmu-germaniya-cover-clean",
     "width": 660,

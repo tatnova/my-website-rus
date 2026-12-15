@@ -410,8 +410,8 @@ export default function ArticlePage() {
             ]}
           />
           <P>Как это выглядит в цифрах на реальных проектах:</P>
-          <NumberLine value="$4,08">
-            за обращение и 675 заявок на первый визит за 4 месяца у массажного салона в США.{' '}
+          <NumberLine value="$4,84">
+            за заявку из формы и 925 заявок на первый визит за 6 месяцев у массажного салона в США, ROI около 390%.{' '}
             <Link href="/cases/massazh-ssha-675-zayavok" className={L}>Кейс массажа в США</Link>
           </NumberLine>
           <NumberLine value="256">

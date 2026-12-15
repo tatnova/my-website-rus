@@ -112,3 +112,7 @@
   .case-body .tr-case .ba .arr { transform: rotate(90deg); }
   .case-body .tr-case .swipe { display: block; }
 }
+
+/* Скриншоты рекламного кабинета */
+.case-body .tr-case .shot { margin-top: 40px; }
+.case-body .tr-case .shot img { display: block; width: 100%; height: auto; max-height: none; margin: 0; border: 1px solid var(--line); border-radius: 12px; box-shadow: none; }

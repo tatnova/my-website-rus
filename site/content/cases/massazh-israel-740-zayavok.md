@@ -142,6 +142,6 @@ cover_alt: "Массаж спины в кабинете массажиста в 
 ## Похожие кейсы и статьи
 
 - [Продвижение массажа для женщин в Канаде](/cases/massage-canada-body)
-- [675 заявок для массажной студии в США](/cases/massazh-ssha-675-zayavok)
+- [925 заявок для массажного салона в США](/cases/massazh-ssha-675-zayavok)
 - [1 949 обращений в WhatsApp для массажного кабинета в Израиле](/cases/massazh-izrail-1949-perepisok-whatsapp)
 - [Почему клиенты перестали ходить в салон красоты и как их вернуть](/blog/kuda-propali-klienty-salon-krasoty)
