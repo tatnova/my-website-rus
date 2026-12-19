@@ -6,6 +6,14 @@ export type ArticleCard = { title: string; description: string; href: string; im
 
 export const PAGE_ARTICLES: ArticleCard[] = [
   {
+    title: 'Как попасть в ответы ChatGPT и других ИИ косметологу и салону красоты: 5 способов',
+    description:
+      'Живой тест ChatGPT, Gemini и ИИ Google в Нью-Йорке, откуда ИИ берёт салоны, 5 способов попасть в их ответы и проверка за 15 минут.',
+    href: '/blog/kak-popast-v-otvety-chatgpt-salon-krasoty',
+    image: '/kak-popast-v-otvety-chatgpt-salon-krasoty.jpg',
+    category: 'ИИ-поиск',
+  },
+  {
     title: 'Как привлечь клиентов в салон красоты в 2027 году: 10 способов с цифрами',
     description:
       'Профиль Google и отзывы, ChatGPT и ИИ-поиск, реклама в Instagram и Google, маркетплейсы, рекомендации и своя база. Цифры 2026 года и калькулятор стоимости клиентки.',

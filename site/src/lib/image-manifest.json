@@ -78,6 +78,17 @@
       1200
     ]
   },
+  "/kak-popast-v-otvety-chatgpt-salon-krasoty.jpg": {
+    "base": "/img/kak-popast-v-otvety-chatgpt-salon-krasoty",
+    "width": 2000,
+    "height": 1333,
+    "widths": [
+      480,
+      800,
+      1200,
+      1200
+    ]
+  },
   "/kak-privlech-klientov-v-salon-krasoty-2027.jpg": {
     "base": "/img/kak-privlech-klientov-v-salon-krasoty-2027",
     "width": 1568,

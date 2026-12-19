@@ -12,6 +12,7 @@ const pages = [
   '/',
   '/cases',
   '/blog',
+  '/blog/kak-popast-v-otvety-chatgpt-salon-krasoty',
   '/blog/kak-privlech-klientov-v-salon-krasoty-2027',
   '/blog/klienty-pishut-no-ne-zapisyvayutsya',
   '/blog/rassylka-klientam-salona-krasoty',
@@ -39,6 +40,7 @@ const pages = [
 // Меняя такую страницу, обновите дату здесь. У кейсов и статей дата берётся из поля «Дата обновления»
 // (updated), а если его нет — из даты публикации.
 const lastModified: Record<string, string> = {
+  '/blog/kak-popast-v-otvety-chatgpt-salon-krasoty': '2026-12-19',
   '/blog/kak-privlech-klientov-v-salon-krasoty-2027': '2026-12-08',
   '/blog/klienty-pishut-no-ne-zapisyvayutsya': '2026-12-08',
   '/blog/rassylka-klientam-salona-krasoty': '2026-12-08',
@@ -49,7 +51,7 @@ const lastModified: Record<string, string> = {
   '/massage': '2026-11-13',
   '/': '2026-12-08',
   '/cases': '2026-11-13',
-  '/blog': '2026-12-08',
+  '/blog': '2026-12-19',
   '/blog/mertvyj-yanvar-v-salone-krasoty': '2026-12-08',
   '/blog/kuda-propali-klienty-salon-krasoty': '2026-12-08',
   '/blog/kak-zapolnit-zapis': '2026-12-08',
